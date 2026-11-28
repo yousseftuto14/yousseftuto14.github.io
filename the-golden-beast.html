@@ -4,7 +4,7 @@
 <title>The Golden Beast — Clash Royale | Youssef Tuto14</title>
 <meta name="description" content="The Golden Beast — application Royal API / Clash Royale locale avec decks intelligents, assets embarqués et synchronisation temps réel.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="keywords" content="Youssef Tuto14, The Golden Clean, application Android, Flutter, Dart, Python, Windows, téléchargement, Discord, WhatsApp, Nabati, Liban, portfolio">
+<meta name="keywords" content="Youssef Tuto14, Nettoyeur PC Réel, application Android, Flutter, Dart, Python, Windows, téléchargement, Discord, WhatsApp, Nabati, Liban, portfolio">
 <link rel="canonical" href="https://yousseftuto14.github.io/the-golden-beast.html">
 <meta property="og:title" content="The Golden Beast — Clash Royale | Youssef Tuto14"><meta property="og:description" content="The Golden Beast — application Royal API / Clash Royale locale avec decks intelligents, assets embarqués et synchronisation temps réel.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://yousseftuto14.github.io/the-golden-beast.html">
@@ -23,7 +23,9 @@
     <a href="communaute.html">Communauté</a>
     <a href="captures.html">Captures</a>
     <a href="changelog.html">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
     <a href="downloads.html" class="nav-cta">Téléchargements</a>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème">🌙</button>
   </nav>
 </div></header><main class="wrap">
   <section><div class="hero" style="padding-top:34px"><span class="eyebrow">Projet spécial · Jeu</span><h1><span>The Golden Beast</span></h1><p>Application <strong>Royal API / Clash Royale</strong> locale avec decks intelligents, assets embarqués et synchronisation temps réel. Projet public de Youssef Tuto14, épinglé sur son profil GitHub.</p><div class="actions"><a class="btn green" href="https://the-black-beast.onrender.com/mobile/" target="_blank" rel="noopener">Voir l'application en temps réel</a><a class="btn ghost" href="https://github.com/yousseftuto14/the-black-beast" target="_blank" rel="noopener">Voir le dépôt GitHub</a><a class="btn ghost" href="golden-beast-downloads.html">Télécharger l'APK</a></div><p style="margin-top:18px"><small>L'application est hébergée sur Render : le premier chargement peut prendre quelques secondes. Utilisez directement le bouton ci-dessus (URL publique : /mobile/).</small></p></div>
@@ -32,10 +34,36 @@
   <div class="card"><h3>Application en direct</h3><p>Interface mobile accessible dans le navigateur, hébergée en ligne 24h/24 sur Render.</p><p><a class="btn green" href="https://the-black-beast.onrender.com/mobile/" target="_blank" rel="noopener">Ouvrir l'application →</a></p></div>
   <div class="card"><h3>Dépôt officiel</h3><p>Code source public, issues et releases sur GitHub. Le dépôt est <a href="https://github.com/yousseftuto14/the-black-beast">the-black-beast</a>.</p><p><a href="https://github.com/yousseftuto14/the-black-beast" target="_blank" rel="noopener">Ouvrir GitHub →</a></p></div>
   <div class="card"><h3>Suivre le projet</h3><p>Rejoignez la communauté pour discuter du projet, poser une question ou suivre les nouveautés.</p><p><a href="https://discord.gg/q7K6wq5s4">Discord</a> · <a href="https://wa.me/96171291856">WhatsApp</a></p></div>
-  <div class="card"><h3>Autres projets</h3><p>Découvrez aussi <a href="logiciels-pc.html">The Golden Clean (PC)</a> et <a href="applications-android.html">The Golden Clean</a>.</p></div>
+  <div class="card"><h3>Autres projets</h3><p>Découvrez aussi <a href="logiciels-pc.html">Nettoyeur PC Réel</a> et <a href="applications-android.html">The Golden Clean</a>.</p></div>
   </div></section>
 <footer><div class="wrap footer-grid">
   <div><strong>Youssef Tuto14</strong><p>Développeur basé à Nabati, au Liban. Applications utiles, fluides et partagées ouvertement.</p></div>
-  <div><strong>Navigation</strong><br><a href="blog.html">Actualités</a> · <a href="changelog.html">Versions</a> · <a href="the-golden-beast.html">The Golden Beast</a> · <a href="captures.html">Captures</a> · <a href="gallery.html">Galerie</a> · <a href="faq.html">FAQ</a> · <a href="cv.html">CV</a></div>
+  <div><strong>Navigation</strong><br><a href="blog.html">Actualités</a> · <a href="changelog.html">Versions</a> · <a href="roadmap.html">Roadmap</a> · <a href="the-golden-beast.html">The Golden Beast</a> · <a href="captures.html">Captures</a> · <a href="gallery.html">Galerie</a> · <a href="faq.html">FAQ</a> · <a href="cv.html">CV</a></div>
   <div><strong>Communauté</strong><br><a href="https://discord.gg/q7K6wq5s4">Discord</a> · <a href="https://wa.me/96171291856">WhatsApp</a> · <a href="https://github.com/yousseftuto14">GitHub</a></div>
-</div><div class="wrap copyright">© 2026 Youssef Tuto14 · Code sous licence MIT · Hébergé sur GitHub Pages</div></footer></main></body></html>
+</div><div class="wrap copyright">© 2026 Youssef Tuto14 · Code sous licence MIT · Hébergé sur GitHub Pages</div></footer></main><script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var root=document.documentElement;
+  function apply(t){root.setAttribute('data-theme',t);try{localStorage.setItem('yt-theme',t)}catch(e){}if(btn){btn.textContent=t==='light'?'☀️':'🌙';btn.setAttribute('aria-label',t==='light'?'Activer le thème sombre':'Activer le thème clair');}}
+  var saved='dark';try{saved=localStorage.getItem('yt-theme')||'dark'}catch(e){}
+  apply(saved);
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  var f=document.getElementById('downloadFilter');
+  if(f){
+    function runFilter(){var q=f.value.trim().toLowerCase();var rows=document.querySelectorAll('table tr');var shown=0;rows.forEach(function(tr,i){if(i===0){tr.style.display='';return;}var ok=tr.innerText.toLowerCase().indexOf(q)>=0;tr.style.display=ok?'':'none';if(ok)shown++;});var info=document.getElementById('filterInfo');if(info)info.textContent=q?shown+' résultat(s)':'Toutes les versions';}
+    f.addEventListener('input',runFilter);
+    var r=document.getElementById('filterReset');if(r)r.addEventListener('click',function(){f.value='';runFilter();});
+  }
+  var w=document.getElementById('commitsWidget');
+  if(w){
+    fetch('https://api.github.com/users/yousseftuto14/events/public?per_page=8').then(function(r){return r.json();}).then(function(ev){
+      var items=(ev||[]).filter(function(e){return e.type==='PushEvent'||e.type==='ReleaseEvent';}).slice(0,5);
+      w.textContent='';
+      if(!items.length){w.textContent='Aucune activité publique récente.';return;}
+      var ul=document.createElement('ul');
+      items.forEach(function(e){var li=document.createElement('li');var d=new Date(e.created_at).toLocaleDateString('fr-FR');li.textContent=d+' — '+(e.type==='ReleaseEvent'?'Release':'Push')+' sur '+e.repo.name;ul.appendChild(li);});
+      w.appendChild(ul);
+    }).catch(function(){w.textContent='Activité GitHub indisponible pour le moment.';});
+  }
+})();
+</script></body></html>
