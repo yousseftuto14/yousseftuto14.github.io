@@ -5,7 +5,7 @@ Portfolio en français, hébergé avec **GitHub Pages** : <https://yousseftuto14
 ## Contenu
 
 - 🧭 À propos et ambitions
-- 🚀 Projets : [YoussefTuto14](https://github.com/yousseftuto14/YoussefTuto14) (Python / Windows) et [YoussefTuto14Android](https://github.com/yousseftuto14/YoussefTuto14Android) (Flutter / Dart / Android)
+- 🚀 Projets : [The Golden Clean (PC)](https://github.com/yousseftuto14/the-golden-clean) (Python / Windows) et [The Golden Clean (Android)](https://github.com/yousseftuto14/the-golden-clean-android) (Flutter / Dart / Android)
 - 🛠️ Stack et compétences
 - 📚 Bibliographie et ressources recommandées
 - 📫 Contact
