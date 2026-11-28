@@ -4,6 +4,109 @@
 <title>Outils & scripts — Youssef Tuto14</title>
 <meta name="description" content="Scripts Python, installateurs et utilitaires open source de Youssef Tuto14, sous licence MIT.">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="Youssef Tuto14, Nettoyeur PC Réel, application Android, Flutter, Dart, Python, Windows, téléchargement, Discord, WhatsApp, Nabati, Liban, portfolio">
+<link rel="canonical" href="https://yousseftuto14.github.io/outils-scripts.html">
+<meta property="og:title" content="Outils & scripts — Youssef Tuto14"><meta property="og:description" content="Scripts Python, installateurs et utilitaires open source de Youssef Tuto14, sous licence MIT.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yousseftuto14.github.io/outils-scripts.html">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/336770385?v=4&size=400">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://avatars.githubusercontent.com/u/336770385?v=4&size=400">
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="alternate" type="application/rss+xml" title="Actualités Youssef Tuto14" href="feed.xml">
+</head><body><a class="skip" href="#content">Aller au contenu</a><header class="site-header"><div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">YT</span><span>Youssef Tuto14<small>Applications &amp; communauté</small></span></a>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="logiciels-pc.html">Logiciels PC</a>
+    <a href="applications-android.html">Applications Android</a>
+    <a href="the-golden-beast.html">The Golden Beast</a>
+    <a href="outils-scripts.html">Outils</a>
+    <a href="ressources.html">Ressources</a>
+    <a href="communaute.html">Communauté</a>
+    <a href="captures.html">Captures</a>
+    <a href="changelog.html">Versions</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="guides.html">Guides</a>
+    <a href="statut.html">Statut</a>
+    <a href="downloads.html" class="nav-cta">Téléchargements</a>
+    <button id="siteSearchOpen" class="theme-toggle" type="button" aria-label="Rechercher sur le site" title="Rechercher sur le site">🔎</button>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème">🌙</button>
+  </nav>
+</div></header><main id="content" class="wrap">
+  <section><div class="hero" style="padding-top:34px"><span class="eyebrow">Catégorie 03 · Outils &amp; scripts</span><h1>Dans les <span>coulisses</span></h1><p>Les scripts et utilitaires qui alimentent les applications : installation Windows, build, configuration et automatisation.</p></div>
+  <div class="grid">
+    <div class="card"><h3>installer.py</h3><p>Installation dans Program Files, élévation UAC, raccourcis et désinstallation.</p><span class="tag">Python</span><span class="tag">Windows</span></div>
+    <div class="card"><h3>build.bat / build-apk.bat</h3><p>Scripts de compilation pour le logiciel PC et l'application Android.</p><span class="tag">Build</span></div>
+    <div class="card"><h3>Modules de nettoyage</h3><p>33 tâches sûres organisées par quotidien, performance, réseau, navigateurs et applications.</p><span class="tag g">MIT</span></div>
+    <div class="card"><h3>Dépôts source</h3><p><a href="https://github.com/yousseftuto14/nettoyeur-pc-reel">nettoyeur-pc-reel</a> et <a href="https://github.com/yousseftuto14/the-golden-clean-android">the-golden-clean-android</a>.</p></div>
+  </div></section>
+<footer><div class="wrap footer-grid">
+  <div><strong>Youssef Tuto14</strong><p>Développeur basé à Nabati, au Liban. Applications utiles, fluides et partagées ouvertement.</p></div>
+  <div><strong>Navigation</strong><br><a href="blog.html">Actualités</a> · <a href="changelog.html">Versions</a> · <a href="roadmap.html">Roadmap</a> · <a href="guides.html">Guides d’installation</a> · <a href="statut.html">Statut des services</a> · <a href="the-golden-beast.html">The Golden Beast</a> · <a href="captures.html">Captures</a> · <a href="gallery.html">Galerie</a> · <a href="faq.html">FAQ</a> · <a href="cv.html">CV</a></div>
+  <div><strong>Communauté</strong><br><a href="https://discord.gg/q7K6wq5s4">Discord</a> · <a href="https://wa.me/96171291856">WhatsApp</a> · <a href="https://github.com/yousseftuto14">GitHub</a></div>
+</div><div class="wrap copyright">© 2026 Youssef Tuto14 · Code sous licence MIT · Hébergé sur GitHub Pages</div></footer></main><script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var root=document.documentElement;
+  function apply(t){root.setAttribute('data-theme',t);try{localStorage.setItem('yt-theme',t)}catch(e){}if(btn){btn.textContent=t==='light'?'☀️':'🌙';btn.setAttribute('aria-label',t==='light'?'Activer le thème sombre':'Activer le thème clair');}}
+  var saved='dark';try{saved=localStorage.getItem('yt-theme')||'dark'}catch(e){}
+  apply(saved);
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  var f=document.getElementById('downloadFilter');
+  if(f){
+    function runFilter(){var q=f.value.trim().toLowerCase();var rows=document.querySelectorAll('table tr');var shown=0;rows.forEach(function(tr,i){if(i===0){tr.style.display='';return;}var ok=tr.innerText.toLowerCase().indexOf(q)>=0;tr.style.display=ok?'':'none';if(ok)shown++;});var info=document.getElementById('filterInfo');if(info)info.textContent=q?shown+' résultat(s)':'Toutes les versions';}
+    f.addEventListener('input',runFilter);
+    var r=document.getElementById('filterReset');if(r)r.addEventListener('click',function(){f.value='';runFilter();});
+  }
+  var w=document.getElementById('commitsWidget');
+  if(w){
+    fetch('https://api.github.com/users/yousseftuto14/events/public?per_page=8').then(function(r){return r.json();}).then(function(ev){
+      var items=(ev||[]).filter(function(e){return e.type==='PushEvent'||e.type==='ReleaseEvent';}).slice(0,5);
+      w.textContent='';
+      if(!items.length){w.textContent='Aucune activité publique récente.';return;}
+      var ul=document.createElement('ul');
+      items.forEach(function(e){var li=document.createElement('li');var d=new Date(e.created_at).toLocaleDateString('fr-FR');li.textContent=d+' — '+(e.type==='ReleaseEvent'?'Release':'Push')+' sur '+e.repo.name;ul.appendChild(li);});
+      w.appendChild(ul);
+    }).catch(function(){w.textContent='Activité GitHub indisponible pour le moment.';});
+  }
+  var searchBtn=document.getElementById('siteSearchOpen');
+  if(searchBtn){
+    var pages=[
+      ['index.html','Accueil','Youssef Tuto14 applications versions'],
+      ['downloads.html','Téléchargements','exe apk setup versions'],
+      ['logiciels-pc.html','Logiciels PC','Nettoyeur PC Réel Windows nettoyage'],
+      ['applications-android.html','Applications Android','The Golden Clean Flutter APK'],
+      ['the-golden-beast.html','The Golden Beast','Clash Royale decks live application'],
+      ['golden-beast-downloads.html','Téléchargements Golden Beast','APK Clash Royale versions'],
+      ['outils-scripts.html','Outils & scripts','Python utilitaires'],
+      ['ressources.html','Ressources','documentation bibliographie liens'],
+      ['communaute.html','Communauté','Discord WhatsApp GitHub'],
+      ['captures.html','Captures','images icônes app'],
+      ['changelog.html','Changelog','versions historique 5.5.0 3.14.0'],
+      ['gallery.html','Galerie','images cartes Clash Royale'],
+      ['faq.html','FAQ','questions fréquentes installation'],
+      ['cv.html','CV','profil parcours compétences'],
+      ['blog.html','Actualités','articles dates nouvelles'],
+      ['roadmap.html','Roadmap','feuille de route projets'],
+      ['guides.html','Guides d’installation','installer exe apk Windows Android'],
+      ['statut.html','Statut des services','live health état application']
+    ];
+    var modal=document.createElement('dialog');
+    modal.setAttribute('aria-label','Recherche interne');
+    modal.innerHTML='<form method="dialog"><strong>Rechercher sur le site</strong><br><input id="siteSearchInput" type="search" placeholder="Mot-clé…" aria-label="Mot-clé de recherche"><select id="siteSearchCat" aria-label="Catégorie"><option value="">Toutes les catégories</option><option value="download">Téléchargements</option><option value="guide">Guides</option><option value="status">Statut</option><option value="blog">Actualités</option></select><button class="btn ghost" value="close">Fermer</button></form><div id="siteSearchResults" aria-live="polite"></div>';
+    document.body.appendChild(modal);
+    var input=modal.querySelector('#siteSearchInput'), results=modal.querySelector('#siteSearchResults');
+    function render(){var q=(input.value||'').trim().toLowerCase();var cat=modal.querySelector('#siteSearchCat');var c=cat?cat.value:'';var found=pages.filter(function(p){var hay=(p[1]+' '+p[2]).toLowerCase();if(q && hay.indexOf(q)<0)return false;if(c==='download')return p[0].indexOf('download')>=0||p[0].indexOf('golden-beast-downloads')>=0;if(c==='guide')return p[0].indexOf('guide')>=0||p[0].indexOf('faq')>=0;if(c==='status')return p[0].indexOf('statut')>=0||p[0].indexOf('roadmap')>=0;if(c==='blog')return p[0].indexOf('blog')>=0||p[0].indexOf('changelog')>=0;return true;});results.innerHTML='';if(!q&&!c){results.textContent='Saisissez un mot-clé ou choisissez une catégorie.';return;}if(!found.length){results.textContent='Aucun résultat.';return;}found.forEach(function(p){var a=document.createElement('a');a.href=p[0];a.textContent=p[1];results.appendChild(a);results.appendChild(document.createElement('br'));});}
+    searchBtn.addEventListener('click',function(){modal.showModal();input.focus();});
+    input.addEventListener('input',render);
+    var cat=modal.querySelector('#siteSearchCat');if(cat)cat.addEventListener('change',render);
+  }
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+})();
+</script></body></html><!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outils & scripts — Youssef Tuto14</title>
+<meta name="description" content="Scripts Python, installateurs et utilitaires open source de Youssef Tuto14, sous licence MIT.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="keywords" content="Youssef Tuto14, The Golden Clean, application Android, Flutter, Dart, Python, Windows, téléchargement, Discord, WhatsApp, Nabati, Liban, portfolio">
 <link rel="canonical" href="https://yousseftuto14.github.io/outils-scripts.html">
 <meta property="og:title" content="Outils & scripts — Youssef Tuto14"><meta property="og:description" content="Scripts Python, installateurs et utilitaires open source de Youssef Tuto14, sous licence MIT.">
