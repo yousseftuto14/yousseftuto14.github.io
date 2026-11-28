@@ -1,0 +1,25 @@
+{
+  "name": "Youssef Tuto14 — Applications & Téléchargements",
+  "short_name": "Youssef Tuto14",
+  "description": "Portail officiel : Nettoyeur PC Réel, The Golden Clean, The Golden Beast, guides et statut.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "fr-FR",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/yousseftuto14/the-golden-clean-android/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/yousseftuto14/the-golden-clean-android/main/windows/runner/resources/app_icon.ico",
+      "sizes": "256x256",
+      "type": "image/x-icon",
+      "purpose": "any"
+    }
+  ]
+}
