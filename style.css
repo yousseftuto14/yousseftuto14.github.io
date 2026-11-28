@@ -1,3 +1,4 @@
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:var(--acc);color:#04122e;padding:10px 16px;border-radius:10px}.skip:focus{left:12px;top:12px}
 :root{--bg:#070c1a;--bg2:#0d1630;--card:#121c39;--card2:#1a284e;--txt:#f4f8ff;--mut:#c3d2f0;--acc:#88afff;--acc2:#54f0c4;--warn:#ffc27d;--bd:#34456f;--shadow:0 20px 55px rgba(0,0,0,.42)}
 html[data-theme="light"]{--bg:#f5f8ff;--bg2:#e8eefc;--card:#ffffff;--card2:#f0f5ff;--txt:#101a33;--mut:#4a5c82;--acc:#2457c5;--acc2:#0e8f6d;--warn:#9a5b00;--bd:#c9d6f0;--shadow:0 16px 40px rgba(22,45,95,.12)}
 html[data-theme="light"] body{background:linear-gradient(180deg,#f7faff,#e8eefc)}
