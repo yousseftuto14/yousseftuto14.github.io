@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Actualités Youssef Tuto14</title>
+    <link>https://yousseftuto14.github.io/blog.html</link>
+    <description>Nouveautés des applications Nettoyeur PC Réel, The Golden Clean et The Golden Beast.</description>
+    <language>fr-FR</language>
+    <item>
+      <title>Nettoyeur PC Réel 5.5.0</title>
+      <link>https://yousseftuto14.github.io/changelog.html</link>
+      <pubDate>Sat, 28 Nov 2026 12:57:49 GMT</pubDate>
+      <description>Corbeille locale, carte de chaleur bornée, historique des réglages, statistiques horaires et mise à jour stabilisée.</description>
+    </item>
+    <item>
+      <title>The Golden Clean 3.14.0</title>
+      <link>https://yousseftuto14.github.io/changelog.html</link>
+      <pubDate>Sat, 28 Nov 2026 12:59:51 GMT</pubDate>
+      <description>Corbeille locale, carte de chaleur bornée et arborescence SAF chargée à la demande.</description>
+    </item>
+    <item>
+      <title>Correction du gel de l’analyse des doublons</title>
+      <link>https://github.com/yousseftuto14/nettoyeur-pc-reel/blob/main/RELEASE-PLAN.md</link>
+      <pubDate>Sat, 28 Nov 2026 14:00:00 GMT</pubDate>
+      <description>Progression affichée, limites de 90 s et de 20 000 fichiers ajoutées dans les sources.</description>
+    </item>
+  </channel>
+</rss>
