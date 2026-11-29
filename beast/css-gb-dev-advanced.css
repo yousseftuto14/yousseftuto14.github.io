@@ -1,0 +1,177 @@
+/* The Golden Beast — styles du module développeur avancé.
+   Tout est préfixé .gb-dev-adv : aucune règle ne touche l'en-tête,
+   le flux, le panneau développeur ni la vue RS Professionnelle. */
+
+.gb-dev-adv,
+.gb-dev-adv *,
+.gb-dev-adv *::before,
+.gb-dev-adv *::after { box-sizing: border-box; }
+
+/* ---------- Lanceur (dans le panneau développeur, ou en secours) ---------- */
+.gb-dev-adv.gbadv-launch {
+  display: none;
+  width: 100%; min-height: 36px; margin: 0 0 10px; padding: 8px 12px;
+  border: 1.5px solid #a97605; border-radius: 10px;
+  background: linear-gradient(180deg, #fff6dc, #ffe9a8);
+  color: #5b3f02; font: 800 11px/1.2 ui-monospace, Consolas, monospace;
+  letter-spacing: .2px; cursor: pointer;
+  box-shadow: 0 3px 10px rgba(169, 109, 0, .18);
+  transition: filter .16s ease, transform .16s ease;
+}
+body.gbadv-dev-on .gb-dev-adv.gbadv-launch { display: inline-flex; align-items: center; justify-content: center; }
+.gb-dev-adv.gbadv-launch:hover { filter: brightness(1.05); }
+.gb-dev-adv.gbadv-launch:active { transform: translateY(1px); }
+body > .gb-dev-adv.gbadv-launch {
+  position: fixed; left: 12px; top: 110px; z-index: 95; width: auto;
+}
+
+/* ---------- Curseur précis (réversible, aucun déplacement) ---------- */
+body.gbadv-crosshair, body.gbadv-crosshair * { cursor: crosshair !important; }
+
+/* ---------- Modale : entrée, sortie et aucune superposition fantôme ---------- */
+.gb-dev-adv.gbadv-root { position: fixed; inset: 0; z-index: 124; }
+.gb-dev-adv.gbadv-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(8, 18, 32, .46);
+  transition: opacity .16s ease;
+}
+.gb-dev-adv.gbadv-panel {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px); max-height: calc(100vh - 24px);
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+  border: 2px solid #a97605; border-radius: 14px;
+  background: #fffdf7; color: #23303d;
+  box-shadow: 0 20px 56px rgba(6, 22, 41, .42);
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  contain: layout paint;
+  transition: transform .16s ease, opacity .16s ease;
+}
+.gb-dev-adv.gbadv-head {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, #3b3020, #241d12); color: #ffd97a;
+  border-bottom: 2px solid #a97605; font-size: 13px;
+}
+.gb-dev-adv.gbadv-head b { font-size: 12px; letter-spacing: .3px; overflow-wrap: anywhere; }
+.gb-dev-adv.gbadv-head-actions { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.gb-dev-adv.gbadv-icon,
+.gb-dev-adv.gbadv-mini {
+  min-width: 28px; min-height: 28px; padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, .35); border-radius: 8px;
+  background: rgba(255, 255, 255, .1); color: inherit;
+  font: 800 12px/1 ui-monospace, Consolas, monospace; cursor: pointer;
+  transition: background .16s ease;
+}
+.gb-dev-adv.gbadv-icon:hover,
+.gb-dev-adv.gbadv-mini:hover { background: rgba(255, 255, 255, .22); }
+.gb-dev-adv.gbadv-bell {
+  min-width: 40px; min-height: 28px; padding: 4px 8px;
+  border: 1px solid rgba(255, 217, 122, .45); border-radius: 999px;
+  background: rgba(255, 217, 122, .12); color: #ffd97a;
+  font: 800 11px/1 ui-monospace, Consolas, monospace; cursor: pointer;
+}
+.gb-dev-adv.gbadv-bell.gbadv-on { background: #ffe9a8; color: #5b3f02; }
+.gb-dev-adv.gbadv-body { padding: 12px 14px 18px; }
+.gb-dev-adv.gbadv-intro {
+  margin: 0 0 10px; padding: 8px 10px; border-radius: 9px;
+  background: #f4edda; color: #7a5a06; font-size: 11px; line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Sections repliables ---------- */
+.gb-dev-adv.gbadv-section {
+  margin: 0 0 9px; padding: 0;
+  border: 1px solid #e5d4a3; border-radius: 10px; background: #fff;
+}
+.gb-dev-adv.gbadv-section > summary {
+  padding: 9px 11px; cursor: pointer; font-weight: 800; font-size: 12px;
+  color: #6b4d05; list-style-position: inside;
+}
+.gb-dev-adv.gbadv-section > summary:focus-visible { outline: 2px solid #a97605; outline-offset: -2px; }
+.gb-dev-adv.gbadv-sec-body { padding: 0 11px 11px; }
+.gb-dev-adv.gbadv-note {
+  margin: 4px 0 9px; color: #5d6b78; font-size: 11px; line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.gb-dev-adv.gbadv-label { display: block; margin: 8px 0 5px; font-weight: 800; color: #6b4d05; font-size: 11px; }
+.gb-dev-adv.gbadv-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 7px 0; }
+.gb-dev-adv.gbadv-btn {
+  min-height: 34px; padding: 7px 11px;
+  border: 1px solid #c9a53c; border-radius: 9px;
+  background: linear-gradient(180deg, #fffaf0, #f7e9c4);
+  color: #5b3f02; font: 800 11px/1.25 ui-monospace, Consolas, monospace;
+  cursor: pointer; transition: filter .16s ease, transform .16s ease;
+}
+.gb-dev-adv.gbadv-btn:hover { filter: brightness(1.04); }
+.gb-dev-adv.gbadv-btn:active { transform: translateY(1px); }
+.gb-dev-adv.gbadv-btn.danger { border-color: #c25454; background: #fff0f0; color: #8c1d1d; }
+.gb-dev-adv.gbadv-input,
+.gb-dev-adv.gbadv-select {
+  flex: 1 1 220px; min-width: 0; width: 100%;
+  border: 1px solid #d5d5d5; border-radius: 9px; padding: 8px 10px;
+  background: #fff; color: #23303d;
+  font: 12px/1.3 ui-monospace, Consolas, monospace;
+}
+.gb-dev-adv.gbadv-select { flex: 1 1 220px; }
+
+/* ---------- Résultats, listes et pastilles ---------- */
+.gb-dev-adv.gbadv-out {
+  margin-top: 8px; padding: 8px 9px; border-radius: 8px;
+  background: #0b2340; color: #d9ecff;
+  font: 11px/1.5 ui-monospace, Consolas, monospace;
+  white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+  overflow-x: hidden; max-height: 220px; overflow-y: auto; overscroll-behavior: contain;
+}
+.gb-dev-adv.gbadv-pill {
+  display: inline-block; margin: 2px 4px 2px 0; padding: 3px 7px;
+  border-radius: 999px; border: 1px solid #9ec3e6;
+  background: #e8f3ff; color: #15466e; font-size: 10px; font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.gb-dev-adv.gbadv-pill.good { background: #e5f6eb; color: #137a3b; border-color: #9ed3b2; }
+.gb-dev-adv.gbadv-pill.bad { background: #ffeaea; color: #8c1d1d; border-color: #e3a5a5; }
+.gb-dev-adv.gbadv-list { display: none; margin: 7px 0 0; padding: 0; list-style: none; }
+.gb-dev-adv.gbadv-list.gbadv-show { display: block; max-height: 180px; overflow-y: auto; overscroll-behavior: contain; }
+.gb-dev-adv.gbadv-item {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; margin: 0 0 4px; border-radius: 7px;
+  background: rgba(255, 255, 255, .08); color: inherit;
+  word-break: break-word; overflow-wrap: anywhere;
+}
+.gb-dev-adv.gbadv-list .gb-dev-adv.gbadv-mini {
+  flex: 0 0 auto; min-width: 22px; min-height: 22px; padding: 2px 6px;
+  border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .1);
+}
+.gb-dev-adv.gbadv-empty { padding: 6px 8px; color: #a9c3da; font-style: italic; }
+
+/* ---------- Aide à la sélection (enrichissement de #rect-overlay) ---------- */
+.gb-dev-adv.gbadv-rect-help {
+  position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+  max-width: min(560px, calc(100vw - 20px));
+  padding: 8px 11px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(11, 30, 54, .92); color: #eaf3ff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+  font: 11px/1.45 ui-monospace, Consolas, monospace;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .16s ease;
+}
+.gb-dev-adv.gbadv-rect-help.gbadv-show { opacity: 1; visibility: visible; }
+.gb-dev-adv.gbadv-rect-help .gbadv-mini { pointer-events: auto; }
+.gb-dev-adv.gbadv-rect-help b { color: #ffd97a; }
+
+/* ---------- Responsive et mouvement réduit ---------- */
+@media (max-width: 640px) {
+  .gb-dev-adv.gbadv-panel { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .gb-dev-adv.gbadv-head { padding: 9px 10px; }
+  .gb-dev-adv.gbadv-body { padding: 10px 10px 16px; }
+  .gb-dev-adv.gbadv-btn { flex: 1 1 auto; }
+  .gb-dev-adv.gbadv-input, .gb-dev-adv.gbadv-select { flex: 1 1 100%; }
+  .gb-dev-adv.gbadv-rect-help { top: 6px; left: 8px; right: 8px; transform: none; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce), (max-width: 1px) {
+  .gb-dev-adv, .gb-dev-adv * { transition: none !important; animation: none !important; }
+}
+body.reduce-motion .gb-dev-adv, body.reduce-motion .gb-dev-adv * { transition: none !important; animation: none !important; }
