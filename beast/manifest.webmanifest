@@ -2,15 +2,15 @@
   "name": "The Golden Beast — Clash Royale API",
   "short_name": "Golden Beast",
   "description": "Analyseur de compte, decks IA, clan et tournois Clash Royale.",
-  "start_url": "/mobile/",
-  "scope": "/mobile/",
+  "start_url": "/beast/index.html",
+  "scope": "/beast/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#eaf6ff",
   "theme_color": "#a97605",
   "lang": "fr",
   "icons": [
-    { "src": "/mobile/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/mobile/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "/beast/assets-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/beast/assets-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
