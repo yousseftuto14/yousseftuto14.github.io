@@ -1,0 +1,23 @@
+{
+  "version": "2.3.1",
+  "build": 112,
+  "maintenance": false,
+  "maintenanceMessage": "THE GOLDEN BEAST est en maintenance",
+  "serverUrl": "",
+  "minSupportedVersion": "1.2.0",
+  "releaseNotes": [
+    "Distribution GitHub Releases sans Render : APK telecharge directement",
+    "Mise a jour native avec barre de pourcentage et installation systeme",
+    "Version et build lus depuis la derniere release GitHub stable",
+    "Lien GitHub ouvre directement la release dans le navigateur",
+    "Identite The Golden Beast et suggestions cochables conservees"
+  ],
+  "suggestions": [
+    "Tester l'installation native",
+    "Vérifier le logo de mise à jour",
+    "Vérifier le lien GitHub",
+    "Contrôle automatique de l'asset APK"
+  ],
+  "noticeId": "2026-11-29-v2.3.1-b112",
+  "apkUrl": "https://github.com/yousseftuto14/the-black-beast/releases/download/v2.3.1-b112/TheGoldenBeast-v2.3.1-b112.apk"
+}
