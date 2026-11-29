@@ -5,7 +5,7 @@
   "maintenanceMessage": "",
   "serverUrl": "",
   "minSupportedVersion": "1.2.0",
-  "releaseNotes": "The Golden Beast 2.3.5 : correction du pont JSON natif et centralisation de la version.",
+  "releaseNotes": "The Golden Beast 2.3.6 : bug d'affichage corrige, historique complet des versions installables et site synchronise.",
   "suggestions": [
     "Tester l'installation native",
     "Verifier le logo de mise a jour",
