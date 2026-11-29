@@ -14,20 +14,23 @@
 </head><body><a class="skip" href="#content">Aller au contenu</a><header class="site-header"><div class="wrap bar">
   <a class="brand" href="index.html"><span class="logo">YT</span><span>Youssef Tuto14<small>Applications &amp; communauté</small></span></a>
   <nav>
-    <a href="index.html">Accueil</a>
-    <a href="logiciels-pc.html">Logiciels PC</a>
-    <a href="applications-android.html">Applications Android</a>
+    <a href="index.html" data-en="Home">Accueil</a>
+    <a href="logiciels-pc.html" data-en="PC software">Logiciels PC</a>
+    <a href="applications-android.html" data-en="Android apps">Applications Android</a>
     <a href="the-golden-beast.html">The Golden Beast</a>
-    <a href="outils-scripts.html">Outils</a>
-    <a href="ressources.html">Ressources</a>
-    <a href="communaute.html">Communauté</a>
-    <a href="captures.html">Captures</a>
-    <a href="changelog.html">Versions</a>
+    <a href="outils-scripts.html" data-en="Tools">Outils</a>
+    <a href="ressources.html" data-en="Resources">Ressources</a>
+    <a href="communaute.html" data-en="Community">Communauté</a>
+    <a href="captures.html" data-en="Screenshots">Captures</a>
+    <a href="changelog.html" data-en="Releases">Versions</a>
     <a href="roadmap.html">Roadmap</a>
-    <a href="guides.html">Guides</a>
-    <a href="statut.html">Statut</a>
-    <a href="downloads.html" class="nav-cta">Téléchargements</a>
+    <a href="guides.html" data-en="Guides">Guides</a>
+    <a href="statut.html" data-en="Status">Statut</a>
+    <a href="comparateur.html">Comparateur</a>
+    <a href="guide-statut.html" data-en="Profile status">Statut du profil</a>
+    <a href="downloads.html" class="nav-cta" data-en="Downloads">Téléchargements</a>
     <button id="siteSearchOpen" class="theme-toggle" type="button" aria-label="Rechercher sur le site" title="Rechercher sur le site">🔎</button>
+    <button id="langToggle" class="theme-toggle" type="button" aria-label="Changer de langue" title="Changer de langue">🇬🇧</button>
     <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème">🌙</button>
   </nav>
 </div></header><main id="content" class="wrap">
@@ -87,7 +90,9 @@
       ['blog.html','Actualités','articles dates nouvelles'],
       ['roadmap.html','Roadmap','feuille de route projets'],
       ['guides.html','Guides d’installation','installer exe apk Windows Android'],
-      ['statut.html','Statut des services','live health état application']
+      ['statut.html','Statut des services','live health état application'],
+      ['comparateur.html','Comparateur de versions','versions pc android comparaison'],
+      ['guide-statut.html','Corriger le statut GitHub','statut profil guide manuel']
     ];
     var modal=document.createElement('dialog');
     modal.setAttribute('aria-label','Recherche interne');
@@ -99,6 +104,15 @@
     input.addEventListener('input',render);
     var cat=modal.querySelector('#siteSearchCat');if(cat)cat.addEventListener('change',render);
   }
+  var langBtn=document.getElementById('langToggle');
+  if(langBtn){
+    function setLang(l){try{localStorage.setItem('yt-lang',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(function(e){if(!e.dataset.fr)e.dataset.fr=e.textContent.trim();e.textContent=l==='en'?e.dataset.en:e.dataset.fr;});langBtn.textContent=l==='en'?'🇫🇷':'🇬🇧';langBtn.setAttribute('aria-label',l==='en'?'Passer en français':'Switch to English');}
+    var sl='fr';try{sl=localStorage.getItem('yt-lang')||'fr'}catch(e){}
+    setLang(sl);
+    langBtn.addEventListener('click',function(){setLang(document.documentElement.lang==='fr'?'en':'fr');});
+  }
+  var faq=document.getElementById('faqSearch');
+  if(faq){faq.addEventListener('input',function(){var q=faq.value.trim().toLowerCase();document.querySelectorAll('details').forEach(function(d){d.style.display=d.innerText.toLowerCase().indexOf(q)>=0?'':'none';});});}
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 
   function logCheck(label,state){try{var h=JSON.parse(localStorage.getItem('yt-uptime')||'[]');h.unshift(new Date().toLocaleString('fr-FR')+' — '+label+' : '+state);localStorage.setItem('yt-uptime',JSON.stringify(h.slice(0,12)));var box=document.getElementById('uptimeHistory');if(box){box.textContent='';h.slice(0,12).forEach(function(line){var d=document.createElement('div');d.textContent=line;box.appendChild(d);});}}catch(e){}}
