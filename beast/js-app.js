@@ -907,7 +907,7 @@
       const base = serverBase().replace(/\/$/, '');
       const [remoteRes, fileRes] = await Promise.all([
         fetch(base + '/api/version', { cache: 'no-store' }),
-        fetch(base + 'version.json', { cache: 'no-store' })
+        fetch('/beast/version.json', { cache: 'no-store' })
       ]);
       const remote = await remoteRes.json();
       const file = await fileRes.json();
@@ -4451,7 +4451,7 @@
       toast('Lien de la console copié.');
     } catch (e) { toast('Lien : ' + url); }
   });
-  $('#dev-open-site').addEventListener('click', () => window.open(location.origin + '/mobile/', '_blank'));
+  $('#dev-open-site').addEventListener('click', () => window.open(location.origin + '/beast/index.html', '_blank'));
   $('#dev-reload').addEventListener('click', () => location.reload());
   const rectBtn = $('#dev-select-rect');
   if (rectBtn) rectBtn.addEventListener('click', startRectSelect);
