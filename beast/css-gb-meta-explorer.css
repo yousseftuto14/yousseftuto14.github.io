@@ -1,0 +1,517 @@
+/* =========================================================================
+   The Golden Beast — Explorateur méta local.
+   Tous les sélecteurs sont scopés sous .gb-meta-explorer : aucune règle ne
+   touche à l'en-tête, à la navigation ni à la géométrie des écrans existants.
+   Le module crée son propre calque fixe (z-index 86) sous les modales natives.
+   Aucun débordement horizontal : tout est à largeur maximale 100 % et wrap.
+   ========================================================================= */
+
+.gb-meta-explorer {
+  --gbm-gold: var(--gold, #d99a09);
+  --gbm-gold-dark: var(--gold-dark, #e6bf6a);
+  --gbm-gold-2: var(--gold-2, #a96d00);
+  --gbm-ink: var(--ink, #233);
+  --gbm-muted: var(--muted, #5c7a99);
+  --gbm-line: var(--line, #e6d7ad);
+  --gbm-ok: #177a4b;
+  --gbm-warn: #a35300;
+  --gbm-bad: #c02b3e;
+
+  position: fixed;
+  top: 112px;
+  right: 10px;
+  bottom: 78px;
+  left: 10px;
+  z-index: 86;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--gbm-ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.gb-meta-explorer,
+.gb-meta-explorer *,
+.gb-meta-explorer *::before,
+.gb-meta-explorer *::after {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.gb-meta-explorer .hidden { display: none !important; }
+.gb-meta-explorer > * { pointer-events: auto; }
+.gb-meta-explorer button,
+.gb-meta-explorer select,
+.gb-meta-explorer input,
+.gb-meta-explorer textarea { font: inherit; color: inherit; }
+.gb-meta-explorer button { cursor: pointer; }
+.gb-meta-explorer button:disabled { opacity: .45; cursor: not-allowed; }
+.gb-meta-explorer button:focus-visible,
+.gb-meta-explorer select:focus-visible,
+.gb-meta-explorer input:focus-visible,
+.gb-meta-explorer textarea:focus-visible,
+.gb-meta-explorer a:focus-visible {
+  outline: 3px solid var(--gbm-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Lanceur (entrée garantie) ---------- */
+.gb-meta-explorer .gbm-launch {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--gbm-gold-dark);
+  border-radius: 999px;
+  background: linear-gradient(160deg, #fffdf5, #fff2cf);
+  box-shadow: 0 6px 18px rgba(31, 91, 150, .22);
+  color: var(--gbm-gold-2);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.gb-meta-explorer .gbm-launch:hover { background: #fff3d1; }
+.gb-meta-explorer .gbm-launch span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Coque du panneau ---------- */
+.gb-meta-explorer .gbm-panel,
+.gb-meta-explorer .gbm-detail {
+  width: min(640px, 100%);
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--gbm-gold-dark);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #fffdf7, #f6faff);
+  box-shadow: 0 18px 42px rgba(31, 91, 150, .3);
+  overflow: hidden;
+}
+.gb-meta-explorer .gbm-panel { z-index: 1; }
+.gb-meta-explorer .gbm-detail {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 2;
+  border-color: var(--gbm-gold);
+}
+.gb-meta-explorer .gbm-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 11px;
+  border-bottom: 1px solid rgba(169, 118, 5, .32);
+  background: rgba(255, 248, 225, .78);
+}
+.gb-meta-explorer .gbm-head-title {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.gb-meta-explorer .gbm-head-title b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--gbm-gold-2);
+}
+.gb-meta-explorer .gbm-x {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--gbm-gold-2);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--gbm-gold-2);
+  font-weight: 800;
+  line-height: 1;
+}
+.gb-meta-explorer .gbm-x:hover { background: #fff3d1; }
+
+.gb-meta-explorer .gbm-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px 0;
+}
+.gb-meta-explorer .gbm-tabs button {
+  flex: 1 1 90px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--gbm-gold-dark);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--gbm-gold-2);
+  font-size: 11px;
+  font-weight: 800;
+}
+.gb-meta-explorer .gbm-tabs button.active,
+.gb-meta-explorer .gbm-tabs button:hover { background: #fff3d1; box-shadow: 0 0 0 2px rgba(217, 154, 9, .24); }
+
+.gb-meta-explorer .gbm-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 11px 16px;
+}
+
+.gb-meta-explorer .gbm-foot {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(169, 118, 5, .3);
+  background: rgba(255, 252, 240, .96);
+  font-size: 10px;
+  color: var(--gbm-muted);
+}
+.gb-meta-explorer .gbm-foot span { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
+.gb-meta-explorer .gbm-foot button {
+  padding: 5px 9px;
+  border: 1px solid var(--gbm-gold-dark);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--gbm-gold-2);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* ---------- Blocs, boutons et contrôles ---------- */
+.gb-meta-explorer .gbm-block {
+  min-width: 0;
+  margin-bottom: 10px;
+  padding: 9px;
+  border: 1px solid var(--gbm-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .72);
+}
+.gb-meta-explorer .gbm-block-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gbm-gold-2);
+}
+.gb-meta-explorer .gbm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+.gb-meta-explorer .gbm-filters label {
+  flex: 1 1 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gbm-muted);
+}
+.gb-meta-explorer .gbm-filters label.gbm-wide { flex-basis: 100%; }
+.gb-meta-explorer .gbm-filters label.gbm-check {
+  flex: 1 1 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--gbm-ink);
+}
+.gb-meta-explorer select,
+.gb-meta-explorer input[type="search"],
+.gb-meta-explorer textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 7px;
+  border: 1px solid var(--gbm-line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 11px;
+}
+.gb-meta-explorer textarea { resize: vertical; }
+.gb-meta-explorer .gbm-filters button,
+.gb-meta-explorer .gbm-card button,
+.gb-meta-explorer .gbm-detail-sec button {
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--gbm-gold-dark);
+  border-radius: 8px;
+  background: #fffdf7;
+  color: var(--gbm-gold-2);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.gb-meta-explorer button:hover { background: #fff3d1; }
+.gb-meta-explorer a { color: var(--gbm-gold-2); font-weight: 800; overflow-wrap: anywhere; }
+.gb-meta-explorer .gbm-note {
+  margin: 6px 0;
+  font-size: 10px;
+  color: var(--gbm-muted);
+  overflow-wrap: anywhere;
+}
+.gb-meta-explorer .gbm-empty {
+  padding: 10px;
+  border: 1px dashed var(--gbm-line);
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--gbm-muted);
+}
+
+/* ---------- Lignes, badges, icônes ---------- */
+.gb-meta-explorer .gbm-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin: 3px 0;
+}
+.gb-meta-explorer .gbm-line > * { min-width: 0; }
+.gb-meta-explorer .gbm-line.small { font-size: 10px; color: var(--gbm-muted); }
+.gb-meta-explorer .gbm-line label.gbm-wide { flex: 1 1 100%; }
+.gb-meta-explorer .gbm-badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 1px solid var(--gbm-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--gbm-gold-2);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.gb-meta-explorer .gbm-badge.demo { background: #fff4cf; border-color: var(--gbm-gold-dark); color: #6f4400; }
+.gb-meta-explorer .gbm-badge.ok { background: #e8f8ef; border-color: #8fd3ad; color: var(--gbm-ok); }
+.gb-meta-explorer .gbm-badge.warn { background: #fff0dc; border-color: #e5b77c; color: var(--gbm-warn); }
+.gb-meta-explorer .gbm-rank {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffe9a8, var(--gbm-gold));
+  color: #2b1a00;
+  font-size: 11px;
+  font-weight: 900;
+}
+.gb-meta-explorer .gbm-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 3px;
+  border-radius: 6px;
+  background: rgba(217, 154, 9, .14);
+  font-size: 12px;
+}
+.gb-meta-explorer .gbm-thumb {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .8);
+}
+.gb-meta-explorer .gbm-card {
+  min-width: 0;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid var(--gbm-line);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, .94);
+}
+
+/* ---------- Matrice des matchups (sans défilement horizontal) ---------- */
+.gb-meta-explorer .gbm-matrix { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.gb-meta-explorer .gbm-matrix-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.gb-meta-explorer .gbm-matrix-row > b {
+  flex: 0 0 84px;
+  font-size: 10px;
+  color: var(--gbm-gold-2);
+}
+.gb-meta-explorer .gbm-matrix-cell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 3px 6px;
+  border: 1px solid var(--gbm-line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 10px;
+}
+.gb-meta-explorer .gbm-matrix-cell b { font-variant-numeric: tabular-nums; }
+.gb-meta-explorer .gbm-matrix-cell.good { background: #e8f8ef; border-color: #8fd3ad; color: var(--gbm-ok); }
+.gb-meta-explorer .gbm-matrix-cell.bad { background: #ffecef; border-color: #eaa7b0; color: var(--gbm-bad); }
+
+/* ---------- Barres de rôles et comparateur ---------- */
+.gb-meta-explorer .gbm-role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.gb-meta-explorer .gbm-role-col {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--gbm-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .7);
+}
+.gb-meta-explorer .gbm-role-col > b { display: block; margin-bottom: 5px; font-size: 11px; overflow-wrap: anywhere; }
+.gb-meta-explorer .gbm-role-row {
+  display: grid;
+  grid-template-columns: minmax(74px, auto) minmax(30px, 1fr) 26px;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin: 4px 0;
+  font-size: 10px;
+}
+.gb-meta-explorer .gbm-role-row > span:first-child { overflow-wrap: anywhere; }
+.gb-meta-explorer .gbm-role-row > b { text-align: right; font-variant-numeric: tabular-nums; }
+.gb-meta-explorer .gbm-bar {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 7px;
+  border-radius: 999px;
+  background: #ebe5d6;
+  overflow: hidden;
+}
+.gb-meta-explorer .gbm-bar > i {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gbm-gold), var(--gbm-gold-dark));
+}
+
+/* ---------- Courbe d'élixir ---------- */
+.gb-meta-explorer .gbm-curve {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  width: 100%;
+  max-width: 100%;
+  height: 72px;
+  padding: 4px 2px 0;
+  border-bottom: 1px solid var(--gbm-line);
+}
+.gb-meta-explorer .gbm-curve span {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  font-size: 9px;
+}
+.gb-meta-explorer .gbm-curve b {
+  display: block;
+  width: 70%;
+  max-width: 100%;
+  min-height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--gbm-gold), var(--gbm-gold-dark));
+}
+.gb-meta-explorer .gbm-curve small { font-size: 9px; color: var(--gbm-muted); }
+.gb-meta-explorer .gbm-curve i { font-style: normal; font-weight: 800; font-size: 9px; }
+
+/* ---------- Aide visuelle et fiches ---------- */
+.gb-meta-explorer .gbm-help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 4px;
+  min-width: 0;
+}
+.gb-meta-explorer .gbm-detail-sec {
+  min-width: 0;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--gbm-line);
+}
+.gb-meta-explorer .gbm-detail-sec > b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 11px;
+  color: var(--gbm-gold-2);
+}
+.gb-meta-explorer .gbm-detail-sec p { margin: 4px 0; font-size: 11px; }
+.gb-meta-explorer .gbm-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 5px;
+  min-width: 0;
+}
+.gb-meta-explorer .gbm-mini-card {
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid var(--gbm-line);
+  border-radius: 9px;
+  background: #fff;
+  text-align: center;
+}
+.gb-meta-explorer .gbm-mini-card img {
+  display: block;
+  width: 38px;
+  height: 38px;
+  max-width: 100%;
+  margin: 0 auto 3px;
+  object-fit: contain;
+}
+.gb-meta-explorer .gbm-mini-card span { display: block; font-size: 9px; overflow-wrap: anywhere; }
+.gb-meta-explorer .gbm-mini-card small { display: block; font-size: 9px; color: var(--gbm-muted); }
+.gb-meta-explorer .gbm-steps { margin: 4px 0; padding-left: 18px; font-size: 11px; }
+.gb-meta-explorer .gbm-steps li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.gb-meta-explorer .gbm-emoji.on { background: #fff0c2; border-color: var(--gbm-gold); }
+
+/* ---------- Adaptation aux petits écrans (géométrie du module seul) ---------- */
+@media (max-width: 420px) {
+  .gb-meta-explorer { top: 104px; right: 6px; bottom: 72px; left: 6px; }
+  .gb-meta-explorer .gbm-launch { padding: 7px 10px; font-size: 11px; }
+  .gb-meta-explorer .gbm-head-title b { font-size: 12px; }
+}
+@media (max-height: 560px) {
+  .gb-meta-explorer { top: 84px; bottom: 64px; }
+}
