@@ -6,22 +6,22 @@
     <description>Nouveautés des applications Nettoyeur PC Réel, The Golden Clean et The Golden Beast.</description>
     <language>fr-FR</language>
     <item>
-      <title>Nettoyeur PC Réel 5.5.0</title>
-      <link>https://yousseftuto14.github.io/changelog.html</link>
-      <pubDate>Sat, 28 Nov 2026 12:57:49 GMT</pubDate>
-      <description>Corbeille locale, carte de chaleur bornée, historique des réglages, statistiques horaires et mise à jour stabilisée.</description>
+      <title>The Golden Beast 2.3.6 (build 117)</title>
+      <link>https://yousseftuto14.github.io/golden-beast-downloads.html</link>
+      <pubDate>Sun, 29 Nov 2026 18:00:00 GMT</pubDate>
+      <description>Compatibilité de la vérification de version dans À propos, historique complet des versions installables et chaîne de mise à jour synchronisée entre l'APK, GitHub Releases et github.io.</description>
     </item>
     <item>
-      <title>The Golden Clean 3.14.0</title>
-      <link>https://yousseftuto14.github.io/changelog.html</link>
-      <pubDate>Sat, 28 Nov 2026 12:59:51 GMT</pubDate>
-      <description>Corbeille locale, carte de chaleur bornée et arborescence SAF chargée à la demande.</description>
+      <title>Nettoyeur PC Réel 5.9.0</title>
+      <link>https://yousseftuto14.github.io/logiciels-pc.html</link>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+      <description>Version stable 5.9.0, installation Windows signée et mises à jour vérifiées par empreinte SHA-256.</description>
     </item>
     <item>
-      <title>Correction du gel de l’analyse des doublons</title>
-      <link>https://github.com/yousseftuto14/nettoyeur-pc-reel/blob/main/RELEASE-PLAN.md</link>
-      <pubDate>Sat, 28 Nov 2026 14:00:00 GMT</pubDate>
-      <description>Progression affichée, limites de 90 s et de 20 000 fichiers ajoutées dans les sources.</description>
+      <title>The Golden Clean 3.18.0</title>
+      <link>https://yousseftuto14.github.io/applications-android.html</link>
+      <pubDate>Sun, 29 Nov 2026 12:30:00 GMT</pubDate>
+      <description>Version stable 3.18.0, APK Android signé avec signature GPG et mises à jour vérifiées.</description>
     </item>
   </channel>
 </rss>
