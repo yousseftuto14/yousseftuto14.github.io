@@ -1,0 +1,388 @@
+/* The Golden Beast — Guerre, arènes et événements (idées 471-500 + 643).
+   Tous les sélecteurs sont scopés sous .gb-war-arena-events : aucune modification
+   de la mise en page existante, aucun débordement horizontal. */
+.gb-war-arena-events {
+  --gbwae-gold: var(--gold, #d99a09);
+  --gbwae-gold-dark: var(--gold-dark, #e6bf6a);
+  --gbwae-ink: var(--text, #102a43);
+  --gbwae-muted: var(--muted, #5c7a99);
+  --gbwae-line: var(--line, rgba(30, 110, 180, .25));
+  --gbwae-panel-bg: var(--panel, rgba(248, 250, 253, .98));
+  --gbwae-ok: #12924a;
+  --gbwae-warn: #d97706;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--gbwae-ink);
+  font: inherit;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.gb-war-arena-events *,
+.gb-war-arena-events *::before,
+.gb-war-arena-events *::after { box-sizing: border-box; max-width: 100%; }
+.gb-war-arena-events .hidden { display: none !important; }
+
+/* Lanceur discret, au-dessus du contenu sans le déplacer. */
+.gb-war-arena-events .gbwae-launcher {
+  position: fixed;
+  right: 10px;
+  bottom: 96px;
+  z-index: 170;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--gbwae-gold-dark);
+  background: linear-gradient(180deg, #fff, #fff3d4);
+  box-shadow: 0 6px 18px rgba(31, 91, 150, .22);
+  font-size: 19px;
+  line-height: 1;
+  color: var(--gbwae-gold);
+  cursor: pointer;
+}
+.gb-war-arena-events .gbwae-launcher:active { transform: translateY(1px); }
+.gb-war-arena-events .gbwae-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 178;
+  background: rgba(16, 42, 67, .3);
+}
+
+/* Panneau principal : largeur fluide, défilement vertical uniquement. */
+.gb-war-arena-events .gbwae-panel {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 180;
+  width: 600px;
+  max-width: calc(100vw - 16px);
+  max-height: min(86vh, 760px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 13px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--gbwae-line);
+  background: var(--gbwae-panel-bg);
+  box-shadow: 0 18px 44px rgba(31, 91, 150, .3);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.gb-war-arena-events .gbwae-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gbwae-line);
+  font-size: 13px;
+  font-weight: 800;
+}
+.gb-war-arena-events .gbwae-x {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--gbwae-line);
+  background: rgba(255, 255, 255, .92);
+  color: var(--gbwae-ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.gb-war-arena-events .gbwae-demo-badge {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 59, 78, .28);
+  background: rgba(226, 59, 78, .1);
+  color: #a41f2d;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+}
+.gb-war-arena-events .gbwae-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 8px;
+  min-width: 0;
+}
+.gb-war-arena-events .gbwae-body { min-width: 0; }
+.gb-war-arena-events .gbwae-view { min-width: 0; }
+.gb-war-arena-events .gbwae-card {
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--gbwae-line);
+  background: rgba(255, 255, 255, .66);
+  min-width: 0;
+}
+.gb-war-arena-events .gbwae-card h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gbwae-gold);
+  overflow-wrap: anywhere;
+}
+.gb-war-arena-events .gbwae-hint,
+.gb-war-arena-events .gbwae-empty {
+  margin: 6px 0;
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--gbwae-muted);
+}
+.gb-war-arena-events .gbwae-empty { font-style: italic; }
+.gb-war-arena-events .gbwae-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gbwae-line);
+  font-size: 9px;
+  color: var(--gbwae-muted);
+  text-align: center;
+}
+
+/* Contrôles et lignes adaptatives : jamais de tableau à largeur fixe. */
+.gb-war-arena-events .gbwae-panel button,
+.gb-war-arena-events .gbwae-modal-box button {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--gbwae-line);
+  background: rgba(255, 255, 255, .94);
+  color: var(--gbwae-ink);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.gb-war-arena-events .gbwae-panel button:hover,
+.gb-war-arena-events .gbwae-modal-box button:hover { background: #fff6df; }
+.gb-war-arena-events .gbwae-tabs button {
+  flex: 1 1 110px;
+  padding: 7px 8px;
+  color: var(--gbwae-muted);
+}
+.gb-war-arena-events .gbwae-tabs button.active {
+  border-color: var(--gbwae-gold-dark);
+  background: linear-gradient(180deg, #fff6df, #ffe9b6);
+  color: var(--gbwae-gold);
+}
+.gb-war-arena-events .gbwae-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  min-width: 0;
+}
+.gb-war-arena-events .gbwae-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 7px 0;
+  min-width: 0;
+}
+.gb-war-arena-events .gbwae-row > * { min-width: 0; }
+.gb-war-arena-events .gbwae-row-main {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+.gb-war-arena-events .gbwae-row-main small,
+.gb-war-arena-events .gbwae-mini small { font-size: 10px; color: var(--gbwae-muted); }
+.gb-war-arena-events .gbwae-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+.gb-war-arena-events .gbwae-field {
+  display: flex;
+  flex: 1 1 150px;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 10px;
+}
+.gb-war-arena-events .gbwae-field input,
+.gb-war-arena-events .gbwae-field select,
+.gb-war-arena-events textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 7px;
+  border-radius: 8px;
+  border: 1px solid var(--gbwae-line);
+  background: #fff;
+  color: var(--gbwae-ink);
+  font: inherit;
+  font-size: 11px;
+}
+.gb-war-arena-events textarea {
+  display: block;
+  margin-top: 8px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+/* Indicateurs, badges et barres de progression. */
+.gb-war-arena-events .gbwae-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.gb-war-arena-events .gbwae-kpis span {
+  flex: 1 1 120px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--gbwae-line);
+  background: rgba(255, 255, 255, .9);
+  font-size: 10px;
+  min-width: 0;
+}
+.gb-war-arena-events .gbwae-kpis b { color: var(--gbwae-gold); }
+.gb-war-arena-events .gbwae-badge {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--gbwae-gold-dark);
+  background: #fff8e6;
+  font-size: 10px;
+}
+.gb-war-arena-events .gbwae-progress {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 8px;
+  margin: 6px 0;
+  border-radius: 99px;
+  background: rgba(30, 110, 180, .12);
+  overflow: hidden;
+}
+.gb-war-arena-events .gbwae-progress-fill {
+  display: block;
+  width: 0;
+  max-width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--gbwae-gold-dark), var(--gbwae-gold));
+  transition: width .3s ease;
+}
+.gb-war-arena-events .gbwae-mini {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 5px 0;
+  font-size: 10px;
+}
+.gb-war-arena-events .gbwae-mini > span:first-child { flex: 1 1 120px; }
+.gb-war-arena-events .gbwae-mini .gbwae-progress { flex: 1 1 100px; margin: 0; }
+.gb-war-arena-events .gbwae-box {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px dashed var(--gbwae-line);
+  background: rgba(255, 255, 255, .5);
+  min-width: 0;
+}
+.gb-war-arena-events .gbwae-item {
+  margin: 8px 0;
+  padding: 9px;
+  border-radius: 11px;
+  border: 1px solid var(--gbwae-line);
+  background: rgba(255, 255, 255, .82);
+  min-width: 0;
+}
+.gb-war-arena-events .gbwae-item.is-current {
+  border-color: var(--gbwae-gold-dark);
+  box-shadow: inset 0 0 0 1px rgba(217, 154, 9, .2);
+}
+.gb-war-arena-events .gbwae-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11px;
+}
+.gb-war-arena-events .gbwae-kv { font-size: 10px; color: var(--gbwae-muted); margin-top: 4px; }
+.gb-war-arena-events .gbwae-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--gbwae-line);
+  background: rgba(30, 110, 180, .08);
+  color: var(--gbwae-muted);
+  font-size: 9px;
+  font-weight: 800;
+  white-space: normal;
+}
+.gb-war-arena-events .gbwae-pill.good,
+.gb-war-arena-events .gbwae-pill.live {
+  border-color: rgba(18, 146, 74, .35);
+  background: rgba(18, 146, 74, .12);
+  color: var(--gbwae-ok);
+}
+.gb-war-arena-events .gbwae-pill.soon {
+  border-color: rgba(217, 119, 6, .35);
+  background: rgba(217, 119, 6, .12);
+  color: var(--gbwae-warn);
+  animation: gbwaePulse 2s ease-in-out infinite;
+}
+.gb-war-arena-events .gbwae-pill.done { opacity: .7; }
+@keyframes gbwaePulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+
+/* Fenêtre de rapport : mêmes règles de fermeture (bouton + Échap). */
+.gb-war-arena-events .gbwae-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: rgba(16, 42, 67, .42);
+}
+.gb-war-arena-events .gbwae-modal-box {
+  width: 560px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1px solid var(--gbwae-line);
+  background: var(--gbwae-panel-bg);
+  box-shadow: 0 18px 44px rgba(31, 91, 150, .3);
+}
+.gb-war-arena-events .gbwae-toast {
+  position: fixed;
+  right: 12px;
+  bottom: 148px;
+  z-index: 195;
+  max-width: calc(100vw - 24px);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(16, 42, 67, .94);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.35;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+@media (max-width: 420px) {
+  .gb-war-arena-events .gbwae-panel { padding: 10px; }
+  .gb-war-arena-events .gbwae-card { padding: 8px; }
+  .gb-war-arena-events .gbwae-tabs button { flex: 1 1 92px; font-size: 9px; }
+}
