@@ -1,0 +1,212 @@
+/* The Golden Beast — restauration locale du finder Tournois et de la Sélection cartes (règle 142).
+   Portée limitée aux modules restaurés ; aucune géométrie protégée n'est modifiée. */
+
+body.finder-restored #finder-tabs button[data-view="finder"] {
+  display: inline-flex !important;
+}
+
+body.finder-restored #finder-panel {
+  display: block !important;
+}
+
+.gb-restore-finder,
+.gb-restore-select,
+.gb-dev-collision {
+  isolation: isolate;
+  max-width: 100%;
+  overflow: hidden;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid rgba(229, 184, 73, .55);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(11, 35, 64, .94), rgba(20, 60, 102, .9));
+  color: #fff6dc;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.gb-restore-finder > header,
+.gb-restore-select > header,
+.gb-dev-collision > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.gb-restore-finder b,
+.gb-restore-select b,
+.gb-dev-collision b {
+  color: #ffe6a0;
+  font-size: 13px;
+  letter-spacing: .4px;
+}
+
+.gb-restore-finder small,
+.gb-restore-select small,
+.gb-dev-collision small {
+  color: #cfd9e8;
+  font-size: 10px;
+}
+
+.gb-rf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  gap: 10px;
+}
+
+.gb-rf-card {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(229, 184, 73, .35);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .045);
+}
+
+.gb-rf-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.gb-rf-head b {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gb-rf-pill {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 184, 73, .45);
+  background: rgba(229, 184, 73, .13);
+  color: #ffe6a0;
+  font-size: 9px;
+}
+
+.gb-rf-cards {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  margin: 8px 0;
+}
+
+.gb-rf-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid rgba(229, 184, 73, .28);
+  background: rgba(0, 0, 0, .2);
+}
+
+.gb-rf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gb-rf-meta button,
+.gb-rs-card button,
+.gb-dev-collision button {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid #e5b849;
+  background: linear-gradient(180deg, #ffd97a, #e5b849);
+  color: #1b1205;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gb-rs-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.gb-rs-filters button {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 184, 73, .4);
+  background: rgba(255, 255, 255, .06);
+  color: #ffe6a0;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.gb-rs-filters button.active {
+  background: rgba(229, 184, 73, .24);
+  border-color: #ffe6a0;
+}
+
+.gb-rs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 7px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.gb-rs-card {
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid rgba(229, 184, 73, .28);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .05);
+  text-align: center;
+}
+
+.gb-rs-card img {
+  display: block;
+  width: 100%;
+  max-width: 62px;
+  margin: 0 auto 5px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.gb-rs-card b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.gb-rs-card span {
+  display: block;
+  color: #ffe6a0;
+  font-size: 9px;
+}
+
+body.finder-restored .rs-pro {
+  cursor: pointer;
+}
+
+/* Les activités parasites et le détecteur de collisions ne doivent pas encombrer la vue utilisateur. */
+body.finder-restored .gb-builder-adv [data-act="toggle-collisions"] {
+  display: none !important;
+}
+
+body.finder-restored .gb-presence-adv .gb-adv-activity,
+body.finder-restored .gb-finishing-advanced .gb-adv-activity {
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  .gb-rf-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gb-rs-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+}
