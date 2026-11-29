@@ -1,60 +1,70 @@
-/* Service worker de The Golden Beast : installation iPhone/Android et mode hors ligne. */
-importScripts('./sw-icons.js');
-const CACHE = 'blackbeast-v2.3.1';
+/* Service worker de The Golden Beast hébergé sur GitHub Pages (/beast/). */
+const CACHE = 'blackbeast-v2.2.23-pages';
 const SHELL = [
-  '/mobile/',
-  '/mobile/index.html',
-  '/mobile/css/app.css',
-  '/mobile/js/app.js',
-  '/mobile/js/data.js',
-  '/mobile/js/engine.js',
-  '/mobile/js/french.js',
-  '/mobile/js/icons.js',
-  '/mobile/js/annotate.js',
-  '/mobile/js/sounds.js',
-  '/mobile/sw-icons.js',
-  '/mobile/assets/youssef_avatar.png',
-  '/mobile/travail.html',
-  '/mobile/travail_live.json',
-  '/mobile/manifest.webmanifest',
-  '/mobile/assets/icon-192.png',
-  '/mobile/assets/icon-512.png',
-  '/mobile/version.json'
-].concat(ICON_SHELL);
+  '/beast/',
+  '/beast/index.html',
+  '/beast/assets-icon-192.png',
+  '/beast/assets-icon-512.png',
+  '/beast/assets-qr-android.png',
+  '/beast/assets-qr-iphone.png',
+  '/beast/assets-social-tiktok.png',
+  '/beast/assets-social-whatsapp.png',
+  '/beast/assets-social-youtube.png',
+  '/beast/css-app.css',
+  '/beast/css-gb-builder-advanced.css',
+  '/beast/css-gb-deck-radar.css',
+  '/beast/css-gb-dev-advanced.css',
+  '/beast/css-gb-finishing-advanced.css',
+  '/beast/css-gb-generator-social.css',
+  '/beast/css-gb-launcher-dock.css',
+  '/beast/css-gb-member-advanced.css',
+  '/beast/css-gb-meta-explorer.css',
+  '/beast/css-gb-presence-advanced.css',
+  '/beast/css-gb-profile-clan.css',
+  '/beast/css-gb-restore-finder.css',
+  '/beast/css-gb-ui-integration.css',
+  '/beast/css-gb-war-arena-events.css',
+  '/beast/css-gb-zone-guard.css',
+  '/beast/index.html',
+  '/beast/js-annotate.js',
+  '/beast/js-app.js',
+  '/beast/js-data.js',
+  '/beast/js-engine.js',
+  '/beast/js-french.js',
+  '/beast/js-gb-arena.js',
+  '/beast/js-gb-builder-advanced.js',
+  '/beast/js-gb-core.js',
+  '/beast/js-gb-deck-radar.js',
+  '/beast/js-gb-decks.js',
+  '/beast/js-gb-dev-advanced.js',
+  '/beast/js-gb-dev.js',
+  '/beast/js-gb-finishing-advanced.js',
+  '/beast/js-gb-generator-social.js',
+  '/beast/js-gb-launcher-dock.js',
+  '/beast/js-gb-member-advanced.js',
+  '/beast/js-gb-meta-explorer.js',
+  '/beast/js-gb-presence-advanced.js',
+  '/beast/js-gb-profile-clan.js',
+  '/beast/js-gb-restore-finder.js',
+  '/beast/js-gb-ui-integration.js',
+  '/beast/js-gb-war-arena-events.js',
+  '/beast/js-icons.js',
+  '/beast/js-sounds.js',
+  '/beast/manifest.webmanifest',
+  '/beast/sw-icons.js',
+  '/beast/version.json'
+];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()).catch(() => {}));
 });
-
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  // Les états serveur (maintenance, version, santé) ne doivent jamais être
-  // servis depuis le cache : ils changent sans changement d'asset.
   if (url.pathname.startsWith('/api/') || url.pathname === '/health') return;
-  // Images de cartes : cache d'abord (économie de forfait 4G). Une fois
-  // téléchargées, elles sont intégrées à l'application et ne se rechargent plus.
-  if (url.pathname.startsWith('/mobile/assets/cards/')) {
-    event.respondWith(
-      caches.open(CACHE).then(async cache => {
-        const hit = await cache.match(event.request);
-        if (hit) return hit;
-        const response = await fetch(event.request);
-        if (response && response.status === 200) cache.put(event.request, response.clone());
-        return response;
-      }).catch(() => caches.match(event.request))
-    );
-    return;
-  }
-  // Réseau prioritaire pour TOUT le reste : aucun écran ni fichier périmé ne doit
-  // rester affiché sur le téléphone ou le PC. Le cache sert uniquement hors ligne.
   event.respondWith(
     fetch(event.request).then(response => {
       if (response && response.status === 200) {
