@@ -1,0 +1,196 @@
+/* The Golden Beast — module membre avancé. Tout est porté par .gb-member-adv.
+   Aucune modification de la mise en page existante, aucun débordement horizontal. */
+.gb-member-adv { font-family: inherit; color: var(--text, #102a43); }
+.gb-member-adv * { box-sizing: border-box; }
+.gb-member-adv .hidden { display: none !important; }
+.gb-member-adv h3 { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: .2px; }
+.gb-member-adv p { margin: 4px 0; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+.gb-member-adv small { font-size: 10px; }
+
+/* Lanceur discret, posé au-dessus du contenu sans le déplacer. */
+.gma-launcher {
+  position: fixed; left: 10px; bottom: 96px; z-index: 150;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1.5px solid var(--gold-dark, #e6bf6a);
+  background: linear-gradient(180deg, #fff, #fff3d4);
+  box-shadow: 0 6px 18px rgba(31, 91, 150, .22);
+  font-size: 19px; line-height: 1; color: var(--gold-2, #a96d00); cursor: pointer;
+}
+.gma-launcher:active { transform: translateY(1px); }
+
+.gma-backdrop { position: fixed; inset: 0; z-index: 158; background: rgba(16, 42, 67, .28); }
+
+.gma-panel {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 160; width: 560px; max-width: calc(100vw - 18px);
+  max-height: min(84vh, 740px); overflow-y: auto; overflow-x: hidden;
+  padding: 12px 14px 14px; border-radius: 18px;
+  border: 1px solid var(--line, rgba(30, 110, 180, .25));
+  background: var(--panel, rgba(244, 247, 250, .97));
+  box-shadow: 0 18px 44px rgba(31, 91, 150, .28);
+  overscroll-behavior: contain;
+}
+
+.gma-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--line, rgba(30, 110, 180, .25));
+  font-size: 13px; font-weight: 800;
+}
+.gma-close {
+  flex: 0 0 auto; width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line, rgba(30, 110, 180, .25));
+  background: rgba(255, 255, 255, .9); cursor: pointer; font-size: 13px;
+}
+
+.gma-demo-badge {
+  margin-top: 8px; padding: 5px 8px; border-radius: 10px;
+  background: rgba(226, 59, 78, .12); color: var(--red, #e23b4e);
+  font-size: 10px; font-weight: 800; text-align: center;
+}
+
+/* Bannière de statut du service. */
+.gma-status {
+  display: flex; align-items: center; gap: 9px; margin-top: 8px; padding: 8px 10px;
+  border-radius: 12px; background: rgba(18, 146, 74, .10);
+  border: 1px solid rgba(18, 146, 74, .28); overflow-wrap: anywhere;
+}
+.gma-status-text { display: flex; flex-direction: column; min-width: 0; }
+.gma-status-text b { font-size: 12px; }
+.gma-status-text small { color: var(--muted, #5c7a99); }
+.gma-status-dot {
+  flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--green, #12924a); box-shadow: 0 0 0 4px rgba(18, 146, 74, .14);
+}
+.gma-status-maint { background: rgba(226, 59, 78, .10); border-color: rgba(226, 59, 78, .28); }
+.gma-status-maint .gma-status-dot { background: var(--red, #e23b4e); box-shadow: 0 0 0 4px rgba(226, 59, 78, .14); }
+.gma-status-update { background: rgba(217, 154, 9, .12); border-color: rgba(217, 154, 9, .32); }
+.gma-status-update .gma-status-dot { background: var(--gold, #d99a09); box-shadow: 0 0 0 4px rgba(217, 154, 9, .16); }
+
+.gma-tabs {
+  display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 8px;
+}
+.gma-tabs button {
+  flex: 1 1 auto; min-width: 84px; padding: 7px 8px; border-radius: 10px;
+  border: 1px solid var(--line, rgba(30, 110, 180, .25));
+  background: rgba(255, 255, 255, .72); color: var(--muted, #5c7a99);
+  font-size: 10px; font-weight: 800; cursor: pointer;
+}
+.gma-tabs button.active {
+  background: linear-gradient(180deg, #fff6df, #ffe9b6);
+  border-color: var(--gold-dark, #e6bf6a); color: var(--gold-2, #a96d00);
+}
+
+.gma-body { min-width: 0; }
+.gma-card {
+  margin: 8px 0; padding: 10px; border-radius: 12px;
+  border: 1px solid var(--line, rgba(30, 110, 180, .25));
+  background: rgba(255, 255, 255, .62); min-width: 0;
+}
+.gma-rank {
+  display: inline-block; margin-top: 4px; padding: 3px 8px; border-radius: 99px;
+  background: rgba(18, 146, 74, .12); color: var(--green, #12924a);
+  font-size: 10px; font-weight: 800;
+}
+.gma-hint { color: var(--muted, #5c7a99); font-size: 10px; }
+.gma-empty { color: var(--muted, #5c7a99); font-size: 10px; font-style: italic; }
+
+.gma-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.gma-btn {
+  flex: 1 1 auto; min-width: 0; padding: 7px 9px; border-radius: 10px;
+  border: 1px solid var(--line, rgba(30, 110, 180, .25));
+  background: rgba(255, 255, 255, .9); color: var(--text, #102a43);
+  font-size: 10px; font-weight: 700; cursor: pointer; overflow-wrap: anywhere;
+}
+.gma-btn.primary { background: linear-gradient(180deg, #ffe9a8, #f3c459); border-color: var(--gold-dark, #e6bf6a); color: #5b3f02; }
+.gma-btn.tiny { flex: 0 1 auto; font-size: 10px; padding: 5px 8px; }
+.gma-btn[aria-pressed="true"], .gma-btn.is-active { border-color: var(--gold-dark, #e6bf6a); background: linear-gradient(180deg, #fff6df, #ffe9b6); color: var(--gold-2, #a96d00); }
+.gb-member-adv.gma-demo .gma-btn { opacity: .72; }
+
+.gma-field { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; font-size: 10px; }
+.gma-field input, .gma-field select, .gma-field textarea {
+  width: 100%; max-width: 100%; padding: 7px 8px; border-radius: 9px;
+  border: 1px solid var(--line, rgba(30, 110, 180, .25));
+  background: rgba(255, 255, 255, .95); color: var(--text, #102a43); font-size: 11px;
+  resize: vertical; overflow-wrap: anywhere;
+}
+.gma-field input[type="range"] { padding: 0; border: 0; background: transparent; }
+
+.gma-stats { display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; }
+.gma-stats span { padding: 4px 7px; border-radius: 9px; background: rgba(79, 110, 247, .10); }
+.gma-history { max-height: 168px; overflow-y: auto; overflow-x: hidden; margin-bottom: 6px; }
+.gma-history ol { margin: 0; padding-left: 18px; }
+.gma-history li { margin: 3px 0; font-size: 10px; overflow-wrap: anywhere; }
+.gma-history time { color: var(--muted, #5c7a99); }
+
+.gma-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.gma-pill {
+  display: inline-block; padding: 4px 8px; border-radius: 99px;
+  background: rgba(92, 122, 153, .12); color: var(--muted, #5c7a99); font-size: 10px;
+}
+.gma-pill.green { background: rgba(18, 146, 74, .12); color: var(--green, #12924a); }
+
+/* Bouton musique : état actif animé, retiré à l’arrêt ou à la fermeture. */
+.gma-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; vertical-align: middle; }
+.gma-eq i { width: 3px; height: 4px; border-radius: 2px; background: currentColor; opacity: .55; }
+.gma-music.is-active .gma-eq i { opacity: 1; animation: gmaBar .9s ease-in-out infinite alternate; }
+.gma-music.is-active .gma-eq i:nth-child(2) { animation-delay: .15s; }
+.gma-music.is-active .gma-eq i:nth-child(3) { animation-delay: .3s; }
+@keyframes gmaBar { from { height: 4px; } to { height: 14px; } }
+
+/* Indicateur d’étapes de mise à jour. */
+.gma-stages { display: flex; flex-wrap: wrap; gap: 6px; }
+.gma-stage {
+  flex: 1 1 120px; min-width: 0; display: flex; align-items: center; gap: 6px;
+  padding: 7px; border-radius: 10px; border: 1px solid var(--line, rgba(30, 110, 180, .25));
+  background: rgba(255, 255, 255, .6); color: var(--muted, #5c7a99);
+  font-size: 10px; font-weight: 700; overflow-wrap: anywhere;
+}
+.gma-stage-num {
+  flex: 0 0 auto; width: 18px; height: 18px; line-height: 18px; text-align: center;
+  border-radius: 50%; background: rgba(92, 122, 153, .16); font-size: 10px;
+}
+.gma-stage.active { border-color: var(--gold-dark, #e6bf6a); background: #fff6df; color: var(--gold-2, #a96d00); }
+.gma-stage.active .gma-stage-num { background: var(--gold, #d99a09); color: #fff; }
+.gma-stage.done { border-color: rgba(18, 146, 74, .35); background: rgba(18, 146, 74, .10); color: var(--green, #12924a); }
+.gma-stage.done .gma-stage-num { background: var(--green, #12924a); color: #fff; }
+.gma-error {
+  margin-top: 8px; padding: 7px 9px; border-radius: 10px;
+  background: rgba(226, 59, 78, .10); border: 1px solid rgba(226, 59, 78, .3);
+  color: var(--red, #e23b4e); font-size: 10px; font-weight: 700; overflow-wrap: anywhere;
+}
+.gma-journal ul, .gma-inventory ul { margin: 0; padding-left: 18px; }
+.gma-journal li, .gma-inventory li { font-size: 10px; margin: 3px 0; overflow-wrap: anywhere; }
+.gma-journal small, .gma-inventory small { color: var(--muted, #5c7a99); }
+.gma-code {
+  padding: 1px 5px; border-radius: 6px; background: rgba(79, 110, 247, .12);
+  color: var(--purple, #4f6ef7); font-size: 9px; font-weight: 800;
+}
+.gma-ok { color: var(--green, #12924a); font-weight: 800; }
+
+.gma-info { font-size: 10px; line-height: 1.5; margin: 4px 0; overflow-wrap: anywhere; }
+.gma-checks { margin-top: 6px; }
+.gma-check {
+  margin: 3px 0; padding: 4px 7px; border-radius: 8px;
+  font-size: 10px; overflow-wrap: anywhere;
+}
+.gma-check.ok { background: rgba(18, 146, 74, .10); color: var(--green, #12924a); }
+.gma-check.bad { background: rgba(226, 59, 78, .10); color: var(--red, #e23b4e); }
+
+.gma-foot {
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line, rgba(30, 110, 180, .25));
+  color: var(--muted, #5c7a99); font-size: 9px; text-align: center; overflow-wrap: anywhere;
+}
+.gma-toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 170;
+  max-width: calc(100vw - 24px); padding: 9px 12px; border-radius: 12px;
+  background: rgba(16, 42, 67, .92); color: #fff; font-size: 11px;
+  box-shadow: 0 8px 24px rgba(16, 42, 67, .3); overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gma-music.is-active .gma-eq i { animation: none; height: 9px; }
+}
+@media (max-width: 480px) {
+  .gma-panel { max-height: 88vh; padding: 10px 11px 12px; }
+  .gma-launcher { bottom: 88px; width: 40px; height: 40px; font-size: 17px; }
+}
