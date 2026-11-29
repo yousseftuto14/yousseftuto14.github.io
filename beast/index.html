@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a97605">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Golden Beast">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>The Golden Beast — Clash Royale API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/gb-builder-advanced.css">
+  <link rel="stylesheet" href="css/gb-presence-advanced.css">
+  <link rel="stylesheet" href="css/gb-member-advanced.css">
+  <link rel="stylesheet" href="css/gb-dev-advanced.css">
+  <link rel="stylesheet" href="css/gb-launcher-dock.css">
+  <link rel="stylesheet" href="css/gb-meta-explorer.css">
+  <link rel="stylesheet" href="css/gb-profile-clan.css">
+  <link rel="stylesheet" href="css/gb-war-arena-events.css">
+  <link rel="stylesheet" href="css/gb-generator-social.css">
+  <link rel="stylesheet" href="css/gb-finishing-advanced.css">
+  <link rel="stylesheet" href="css/gb-zone-guard.css">
+  <link rel="stylesheet" href="css/gb-ui-integration.css">
+  <link rel="stylesheet" href="css/gb-restore-finder.css">
+  <link rel="stylesheet" href="css/gb-deck-radar.css">
+</head>
+<body>
+  <!-- Couronne calligraphique réutilisable -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="crown-symbol" viewBox="0 0 120 90">
+      <defs>
+        <linearGradient id="crownGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6b4700"/>
+          <stop offset="0.45" stop-color="#c9962c"/>
+          <stop offset="1" stop-color="#8a5a00"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 70 C6 48 8 24 14 14 C22 26 30 34 38 38 C44 22 52 8 60 6 C68 8 76 22 82 38 C90 34 98 26 106 14 C112 24 114 48 108 70 Z"
+            fill="url(#crownGold)" stroke="#5c3d00" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M10 62 Q60 84 110 62" fill="none" stroke="#5c3d00" stroke-width="4" stroke-linecap="round"/>
+      <path d="M20 72 Q60 88 100 72" fill="none" stroke="#c9962c" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="60" cy="20" r="6" fill="#fff3c4" stroke="#8a5a00" stroke-width="2"/>
+      <circle cx="27" cy="41" r="4" fill="#ffe9a8" stroke="#8a5a00" stroke-width="1.5"/>
+      <circle cx="93" cy="41" r="4" fill="#ffe9a8" stroke="#8a5a00" stroke-width="1.5"/>
+      <path d="M38 55 Q60 69 82 55" fill="none" stroke="#fff3c4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M52 32 Q60 24 68 32" fill="none" stroke="#fff3c4" stroke-width="1.5"/>
+    </symbol>
+  </svg>
+
+  <!-- ÉCRAN DE DÉMARRAGE -->
+  <section id="splash" class="splash">
+    <div class="splash-glow"></div>
+    <div class="crown"><svg class="crown-svg"><use href="#crown-symbol"></use></svg></div>
+    <h1 class="script">The Golden Beast</h1>
+    <div class="splash-sub">CLASH ROYALE API</div>
+    <div class="loader"><span id="loader-fill"></span></div>
+    <div id="splash-status" class="splash-status">Initialisation du moteur…</div>
+  </section>
+
+  <!-- MAINTENANCE : bannière calligraphique, la messagerie reste ouverte -->
+  <div id="maintenance-full" class="maintenance-full hidden">
+    <span class="maint-orbit orbit-left" aria-hidden="true">✦</span>
+    <div class="maint-crown"><svg class="crown-svg"><use href="#crown-symbol"></use></svg></div>
+    <span class="maint-dot"></span>
+    <div class="script">The Golden Beast</div>
+    <div class="maint-full-suffix">est en maintenance</div>
+    <small>🔒 Mode maintenance — seule la messagerie reste accessible.</small>
+    <span id="maint-eta-lock" class="maint-eta hidden"></span>
+    <span class="maint-orbit orbit-right" aria-hidden="true">✦</span>
+  </div>
+
+  <!-- MISE A JOUR EN COURS : barre de progression 60 s -->
+  <div id="update-progress" class="update-progress hidden">
+    <div class="up-row">
+      <span class="up-pulse"></span>
+      <b>Mise à jour The Golden Beast en cours…</b>
+      <span id="update-countdown">60 s</span>
+    </div>
+    <div class="up-track"><div id="update-bar" class="up-bar"></div></div>
+    <small>Le rafraîchissement se fait tout seul à la fin du compte à rebours.</small>
+  </div>
+
+  <!-- ÉCRAN DE MAINTENANCE -->
+  <section id="maintenance" class="maintenance hidden">
+    <div class="maint-icon">🛠️</div>
+    <h2>Maintenance en cours</h2>
+    <p>L'équipe peaufine la méta. Revenez très vite.</p>
+    <div class="maint-version" id="maint-version"></div>
+    <button class="btn ghost" onclick="App.retry()">Réessayer</button>
+  </section>
+
+  <!-- APPLICATION -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="topbar-meta">
+        <div class="meta-left">
+          <span id="net-dot" class="dot offline"></span>
+          <span id="version-badge" class="version">v1.0.0</span>
+          <span id="live-clock" class="live-clock" title="Heure en temps réel">--:--:--</span>
+          <span id="live-date" class="live-date" title="Date complète">—</span>
+          <span id="device-badge" class="device-badge" title="Appareil connecté">📱</span>
+          <button id="btn-refresh" class="refresh-button" title="Actualiser en temps réel">🔄</button>
+          <button id="btn-update-left" class="update-left hidden" title="Mise à jour disponible">⬆️ Mise à jour disponible</button>
+        </div>
+        <div class="meta-right">
+          <button id="btn-sound" class="sound-button" title="Réglages des sons et de la musique">🎵</button>
+          <button id="btn-search" class="sound-button gb-top-btn" title="Rechercher une carte, un deck, une arène ou un outil" aria-label="Ouvrir la recherche">🔎</button>
+          <button id="btn-prefs" class="sound-button gb-top-btn" title="Préférences d'affichage" aria-label="Ouvrir les préférences">⚙️</button>
+          <button id="btn-dev" class="dev-button hidden">🔒 Mode développeur</button>
+          <button id="btn-dev-feed-toggle" class="feed-toggle-button hidden" title="Ouvrir ou fermer le flux local en direct" aria-controls="dev-feed" aria-expanded="false">📡 Flux direct</button>
+        </div>
+      </div>
+      <div class="brand">
+        <span class="brand-crown"><svg class="crown-svg small"><use href="#crown-symbol"></use></svg></span>
+        <div class="brand-script">The Golden Beast</div>
+        <div class="brand-sub">CLASH ROYALE API</div>
+      </div>
+    </header>
+
+    <div id="rs-pro" class="rs-pro" role="status" title="Repère professionnel fixe — The Golden Beast">RS Professionnel</div>
+
+    <div id="sound-panel" class="sound-panel hidden" role="dialog" aria-label="Réglages des sons">
+      <div class="sp-head"><b>🎵 Sons et musique</b><button id="sp-close" aria-label="Fermer">✕</button></div>
+      <label class="sp-row"><span>Musique d'ambiance</span><input type="checkbox" id="sp-music" checked></label>
+      <label class="sp-row"><span>Sons des touches</span><input type="checkbox" id="sp-clicks" checked></label>
+      <label class="sp-col">
+        <span>Volume <b id="sp-vol-val">70 %</b></span>
+        <input type="range" id="sp-volume" min="0" max="100" value="70">
+      </label>
+      <div class="sp-track"><span>🎶 Musique du projet</span><small>Boucle continue · fichier local</small></div>
+      <div class="gb-sound-tools">
+        <button type="button" id="sp-mute-all" class="btn tiny" aria-pressed="false">🔇 Tout couper</button>
+        <button type="button" id="sp-prefs" class="btn tiny">🎨 Affichage</button>
+      </div>
+      <div class="gb-sound-previews" aria-label="Écouter les clics">
+        <button type="button" data-preview="clickSoft" title="Clic doux">Doux</button>
+        <button type="button" data-preview="clickTap" title="Clic net">Net</button>
+        <button type="button" data-preview="clickChime" title="Carillon">Cloche</button>
+        <button type="button" data-preview="clickTick" title="Tic">Tic</button>
+        <button type="button" data-preview="clickToggle" title="Bascule">Bascule</button>
+      </div>
+      <label class="sp-col">
+        <span>Langue de l'application</span>
+        <select id="sp-language">
+          <option value="fr">🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="pt">🇵🇹 Português</option>
+        </select>
+      </label>
+      <small>Le son démarre après votre premier clic.</small>
+    </div>
+
+    <!-- Préférences d'affichage : thème, confort de lecture et mouvement. -->
+    <section id="prefs-panel" class="gb-panel prefs-panel hidden" role="dialog" aria-modal="false" aria-label="Préférences d'affichage">
+      <div class="gb-panel-head"><b>🎨 Affichage et confort</b><button id="prefs-close" aria-label="Fermer les préférences">✕</button></div>
+      <div class="gb-group">
+        <span class="gb-label">THÈME</span>
+        <div class="gb-theme-row">
+          <button type="button" class="gb-theme-btn" data-gb-theme="royale-dark"><i class="sw sw-night"></i><span>Arène nocturne</span></button>
+          <button type="button" class="gb-theme-btn" data-gb-theme="light"><i class="sw sw-light"></i><span>Clair</span></button>
+          <button type="button" class="gb-theme-btn" data-gb-theme="golden"><i class="sw sw-gold"></i><span>Doré</span></button>
+        </div>
+      </div>
+      <div class="gb-group">
+        <span class="gb-label">TAILLE DU TEXTE</span>
+        <div class="gb-seg" id="gb-font-scale">
+          <button type="button" data-font="90">90 %</button>
+          <button type="button" data-font="100">100 %</button>
+          <button type="button" data-font="110">110 %</button>
+        </div>
+      </div>
+      <div class="gb-group gb-switch-row">
+        <label for="gb-contrast"><span>Contraste renforcé</span><small>Texte plus net et contours plus visibles.</small></label>
+        <button type="button" id="gb-contrast" class="gb-switch" aria-pressed="false"><span>OFF</span></button>
+      </div>
+      <div class="gb-group gb-switch-row">
+        <label for="gb-motion"><span>Mouvements réduits</span><small>Moins d'animations et de transitions.</small></label>
+        <button type="button" id="gb-motion" class="gb-switch" aria-pressed="false"><span>OFF</span></button>
+      </div>
+      <p class="gb-panel-note">Ces réglages restent sur cet appareil. Aucune donnée n'est envoyée.</p>
+    </section>
+
+    <!-- Recherche universelle : cartes, decks, arènes, écrans et outils. -->
+    <section id="search-box" class="gb-panel search-box hidden" role="dialog" aria-modal="false" aria-label="Recherche universelle">
+      <div class="gb-panel-head"><b>🔎 Recherche</b><button id="search-close" aria-label="Fermer la recherche">✕</button></div>
+      <input id="universal-search" type="search" placeholder="Carte, évolution, héros, deck, arène, outil…" autocomplete="off" spellcheck="false">
+      <div id="universal-results" class="universal-results" aria-live="polite"></div>
+    </section>
+
+    <div id="update-done-banner" class="update-done-banner hidden">✅ Mise à jour effectuée — <span id="update-done-version"></span></div>
+
+    <div id="update-backdrop" class="update-backdrop hidden"></div>
+    <div id="update-panel" class="update-panel hidden" role="dialog" aria-modal="true" aria-label="Mise à jour disponible">
+      <div class="up-head">
+        <span class="up-icon">⬆️</span>
+        <span class="up-title">Une nouvelle version vous attend <span id="update-panel-version"></span></span>
+        <button id="up-close" class="up-close" aria-label="Fermer le panneau de mise à jour">✕</button>
+      </div>
+      <p class="up-lead">Une version plus récente est disponible. Installez-la en un clic — vos réglages et vos cartes restent en place.</p>
+      <div id="up-strict" class="up-note hidden" data-no-i18n>Mise à jour requise pour l'application déjà installée : utilisez l'installation native ci-dessous pour rester à jour.</div>
+      <div id="up-changelog" class="up-changelog" data-no-i18n>Chargement des nouveautés…</div>
+      <div class="up-track"><i id="up-bar"></i></div>
+      <div class="up-count" id="up-count">Nouvelle version détectée</div>
+      <div class="up-actions">
+        <button class="btn primary wide up-main" id="up-apply">⬇ Télécharger en direct</button>
+        <button class="btn wide" id="up-github">🐙 GitHub — dernière release</button>
+      </div>
+      <div class="up-note">Si l'installation automatique n'est pas disponible, utilisez le lien APK : le téléchargement s'ouvre dans votre navigateur.</div>
+    </div>
+
+    <div id="dev-feed-backdrop" class="dev-feed-backdrop hidden"></div>
+    <aside id="dev-feed" class="dev-feed hidden" role="status" aria-live="polite" aria-label="Flux local en direct">
+      <div class="df-head"><b>📡 FLUX LOCAL EN DIRECT</b><span class="df-head-actions"><button id="dev-feed-archive-all" class="df-text-btn" aria-label="Archiver toutes les entrées actives" title="Tout archiver">🗄 Tout archiver</button><button id="dev-feed-archive-open" class="df-text-btn" aria-label="Voir les entrées archivées" title="Voir les archives">Archives</button><button id="dev-feed-close" aria-label="Fermer le flux">✕</button></span></div>
+      <div class="df-meta">
+        <span id="dev-feed-status" class="df-status">● CHARGEMENT</span>
+        <time id="dev-feed-time" class="df-time">--:--:--</time>
+      </div>
+      <div class="df-filter-row"><label for="dev-feed-filter">Filtrer le flux</label>
+        <select id="dev-feed-filter" aria-label="Filtrer les étapes du flux local">
+          <option value="all">Tout afficher</option>
+          <option value="audit">Audit</option>
+          <option value="fichiers">Fichiers</option>
+          <option value="decks">Decks</option>
+          <option value="audio">Audio</option>
+          <option value="notifications">Notifications</option>
+          <option value="erreurs">Erreurs</option>
+        </select>
+      </div>
+      <div class="df-progress" aria-hidden="true"><i id="dev-feed-bar"></i></div>
+      <div id="dev-feed-task" class="df-task">Chargement…</div>
+      <div id="dev-feed-detail" class="df-detail">—</div>
+      <ol id="dev-feed-steps" class="df-steps"></ol>
+      <section id="dev-feed-archive" class="df-archive hidden" aria-label="Archives du flux">
+        <div class="df-archive-head"><b>🗄️ ENTRÉES ARCHIVÉES</b><button id="dev-feed-archive-close" class="df-text-btn" aria-label="Fermer les archives">✕ Fermer</button></div>
+        <ul id="dev-feed-archive-list"></ul>
+        <p class="df-archive-empty">Aucune entrée archivée.</p>
+      </section>
+      <small>Réservé au mode développeur — actualisation toutes les 1,5 s.</small>
+    </aside>
+
+    <aside id="rect-panel" class="rect-panel hidden" aria-label="Coordonnées de la sélection développeur">
+      <div class="rect-head"><b>🎯 Zone ciblée — coordonnées exactes</b><button id="rect-close" aria-label="Fermer le panneau de coordonnées">✕</button></div>
+      <pre id="rect-coords">Aucune sélection.</pre>
+      <div class="rect-actions"><button id="rect-copy" class="btn tiny">🔗 Copier les coordonnées</button><button id="rect-prompt" class="btn tiny primary">✍️ Générer le prompt</button></div>
+    </aside>
+
+    <div id="update-overlay" class="update-overlay hidden">
+      <div class="uo-card">
+        <div class="uo-crown">♛</div>
+        <div class="uo-kicker">NOUVELLE MISE À JOUR</div>
+        <div class="uo-title" id="uo-title"></div>
+        <ul class="uo-list" id="uo-list"></ul>
+        <div class="uo-foot">The Golden Beast</div>
+      </div>
+    </div>
+
+    <div id="update-notice" class="update-notice hidden">
+      <div class="update-head"><b>✨ Nouveautés — <span id="update-version"></span></b><button id="update-close" aria-label="Fermer">✕</button></div>
+      <ul id="update-list"></ul>
+      <small>Mis à jour par The Golden Beast — merci de votre confiance.</small>
+    </div>
+
+    <section id="dev-panel" class="dev-panel hidden" aria-label="Espace développeur The Golden Beast">
+      <div class="update-head dev-head">
+        <b>🛠️ Espace développeur — The Golden Beast</b>
+        <button id="dev-close" aria-label="Fermer">✕</button>
+      </div>
+      <p id="dev-session" class="dev-session">Session vérifiée par le serveur. Jeton valable 24 heures.</p>
+
+      <div id="dev-requests-box" class="dev-card hidden">
+        <div class="section-title">DEMANDES D'ACCÈS EN ATTENTE</div>
+        <div id="dev-requests"></div>
+      </div>
+
+      <div id="dev-owner-tools">
+        <div class="dev-card dev-card-main">
+          <div class="section-title">1 — CONSOLE COMPLÈTE</div>
+          <button class="dev-console-btn" id="dev-console">🛡️ Ouvrir la console admin complète</button>
+          <div class="tag-row">
+            <button class="btn tiny" id="dev-copy-console">🔗 Copier le lien</button>
+            <button class="btn tiny" id="dev-open-site">🌐 Site public</button>
+            <button class="btn tiny" id="dev-reload">🔄 Recharger</button>
+            <button class="btn tiny" id="btn-dev-feed">📡 Flux local en direct</button>
+            <button class="btn tiny" id="dev-select-rect" aria-pressed="false" aria-controls="rect-overlay" title="Tracer un rectangle pour cibler une zone du site">🎯 Sélection souris</button>
+          </div>
+          <small>Accès intégral : sources, messages, grades, tournois, maintenance et réglages du serveur.</small>
+        </div>
+
+        <div class="dev-card">
+          <div class="section-title">2 — MESSAGE AUX MEMBRES</div>
+          <label>Titre du message</label>
+          <input id="dev-title" type="text" placeholder="Ex. Nouveautés de la semaine">
+          <label>Message — une ligne égale un point</label>
+          <textarea id="dev-notes" rows="5" placeholder="Écrivez une information par ligne."></textarea>
+          <div class="tag-row">
+            <button class="btn tiny primary" id="dev-save">Enregistrer le message</button>
+            <button class="btn tiny" id="dev-clear-notes">Effacer le message</button>
+          </div>
+        </div>
+
+        <div class="dev-card">
+          <div class="section-title">3 — MAINTENANCE ET TEMPS ESTIMÉ</div>
+          <div class="tag-row">
+            <button class="btn tiny" id="dev-clear-notifs">Effacer les notifications</button>
+          </div>
+          <label class="dev-check"><input id="dev-auto-maint" type="checkbox"><span class="toggle-state" data-toggle-for="dev-auto-maint">OFF</span><span>Maintenance automatique pendant mon travail</span></label>
+          <label>Inactivité avant extinction</label>
+          <select id="dev-idle-delay">
+            <option value="5" selected>5 minutes</option>
+            <option value="10">10 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="20">20 minutes</option>
+            <option value="30">30 minutes</option>
+          </select>
+          <small>Quand cette option est active, la maintenance s'allume dès que vous travaillez et s'éteint après le délai choisi sans activité. Elle se réactive automatiquement à votre retour.</small>
+          <label>Travail en cours</label>
+          <input id="dev-task" type="text" placeholder="Ex. Correction du menu des tournois">
+          <label>Temps estimé en minutes</label>
+          <input id="dev-task-min" type="number" min="1" max="180" value="15">
+          <div class="tag-row"><button class="btn tiny primary" id="dev-task-add">Ajouter au temps affiché</button></div>
+          <small>Le temps estimé apparaît à droite du bandeau et se met à jour en direct. Vous gardez l'interface ; les membres voient l'écran fermé.</small>
+        </div>
+
+        <div class="dev-card">
+          <div class="section-title">OUTILS SPÉCIAUX COMMANDE</div>
+          <small>Chaque carré correspond à une action précise pour le développeur. Aucune commande ne modifie les zones déjà en place.</small>
+          <label for="dev-maint-message-text">Message affiché pendant la maintenance</label>
+          <input id="dev-maint-message-text" type="text" value="THE GOLDEN BEAST est en maintenance">
+          <div class="cmd-grid">
+            <button class="cmd-tile" id="cmd-update-alert" title="Afficher l'alerte de mise à jour disponible"><span class="cmd-icon">🔔</span><b>Avertissement</b><small>Mise à jour disponible</small></button>
+            <button class="cmd-tile" id="dev-maint" aria-pressed="false" title="Activer ou désactiver le bandeau de maintenance"><span class="cmd-state">OFF</span><span class="cmd-icon">⚙️</span><b>Maintenance</b><small>Bandeau, chat ouvert</small></button>
+            <button class="cmd-tile danger" id="dev-full" aria-pressed="false" title="Bloquer la page pour les membres"><span class="cmd-state">OFF</span><span class="cmd-icon">🔒</span><b>Blocage ON</b><small>Page fermée aux membres</small></button>
+            <button class="cmd-tile" id="cmd-block-off" title="Annuler le blocage majeur"><span class="cmd-icon">🔓</span><b>Blocage OFF</b><small>Rouvrir immédiatement</small></button>
+            <button class="cmd-tile" id="cmd-maint-message" title="Appliquer le message de maintenance"><span class="cmd-icon">📝</span><b>Message</b><small>Appliquer le texte saisi</small></button>
+            <button class="cmd-tile" id="cmd-version-check" title="Comparer les versions local et public"><span class="cmd-icon">🔄</span><b>Vérifier</b><small>Comparer les versions</small></button>
+            <button class="cmd-tile" id="cmd-alert-reset" title="Réinitialiser l'avertissement de mise à jour"><span class="cmd-icon">🧹</span><b>Réinitialiser</b><small>Relancer la détection</small></button>
+          </div>
+          <div id="cmd-result" class="tag-row"></div>
+        </div>
+
+        <div class="dev-card">
+          <div class="section-title">4 — AUTORISATIONS DES CHEFS</div>
+          <small>Vous seul décidez ce que chaque chef peut faire. Par défaut, aucun outil n'est accordé : les membres voient une interface propre et simple.</small>
+          <div id="dev-permissions"></div>
+        </div>
+
+        <div class="dev-card">
+          <div class="section-title">5 — PRÉFÉRENCES D'AFFICHAGE</div>
+          <label class="dev-check"><input id="dev-large-text" type="checkbox"><span class="toggle-state" data-toggle-for="dev-large-text">OFF</span><span>Texte agrandi pour une lecture confortable</span></label>
+          <label class="dev-check"><input id="dev-member-preview" type="checkbox"><span class="toggle-state" data-toggle-for="dev-member-preview">OFF</span><span>Prévisualisation Membre / Client — masque les surfaces développeur</span></label>
+          <button type="button" class="btn tiny" id="dev-member-preview-exit">Quitter la prévisualisation</button>
+          <label class="dev-check desktop-only"><input id="dev-new-tab" type="checkbox" checked><span class="toggle-state" data-toggle-for="dev-new-tab">ON</span><span>Ouvrir la console dans un nouvel onglet</span></label>
+          <small class="desktop-only">Sur ordinateur : Ctrl + Maj + D ouvre ou ferme ce panneau.</small>
+          <small class="mobile-only">Sur téléphone : cinq appuis rapides sur la version en haut à gauche.</small>
+        </div>
+      </div>
+
+      <div class="dev-card" id="dev-local-tools">
+        <div class="section-title">13 — OUTILS LOCAUX ET ANTIDOTE GÉNÉRAL</div>
+        <small>Tout ce bloc agit uniquement sur cet appareil, sauf les deux actions AMR explicitement indiquées.</small>
+        <div class="tag-row">
+          <button class="btn tiny" id="dev-align-grid" aria-pressed="false">▦ Grille d'alignement</button>
+          <button class="btn tiny" id="dev-notif-test">🔔 Tester une notification</button>
+          <button class="btn tiny" id="dev-asset-check">🧪 Vérifier les fichiers locaux</button>
+          <button class="btn tiny" id="dev-checkpoint">📌 Marquer une étape</button>
+        </div>
+        <div class="input-row">
+          <input id="dev-checkpoint-note" type="text" placeholder="Note courte pour cette étape (facultatif)">
+        </div>
+        <div id="dev-asset-result" class="tag-row"></div>
+        <p id="dev-last-checkpoint" class="dev-local-note">Aucune étape enregistrée.</p>
+        <div class="section-title">RETIRER UNE DONNÉE LOCALE OU UNE INSCRIPTION AMR</div>
+        <div class="input-row">
+          <select id="dev-generic-key" aria-label="Choisir le stockage local à nettoyer">
+            <option value="cr_arena_registrations">Inscriptions aux arènes (local)</option>
+            <option value="cr_amr_registrations">Inscriptions AMR (local)</option>
+            <option value="cr_standings_sim">Points simulés (local)</option>
+            <option value="cr_deck_favorites">Decks favoris (local)</option>
+            <option value="cr_deck_notes">Notes de decks (local)</option>
+            <option value="cr_deck_history">Historique de decks (local)</option>
+            <option value="cr_checkpoints">Étapes enregistrées (local)</option>
+          </select>
+          <input id="dev-generic-entry" type="text" placeholder="Clé ou pseudo à retirer (vide = tout)">
+        </div>
+        <div class="tag-row">
+          <button class="btn tiny" id="dev-generic-refresh">🔄 Actualiser la liste</button>
+          <button class="btn tiny danger" id="dev-generic-remove">🚪 Retirer cette entrée</button>
+          <button class="btn tiny danger" id="dev-generic-reset">🧹 Réinitialiser ce stockage</button>
+        </div>
+        <div id="dev-generic-list" class="dev-local-list">Aucune donnée locale chargée.</div>
+        <div id="dev-generic-result" class="tag-row"></div>
+        <div class="section-title">INSCRIPTION AMR — SERVEUR (confirmation obligatoire)</div>
+        <div class="input-row">
+          <input id="dev-amr-generic-nick" type="text" placeholder="Pseudo AMR à retirer">
+        </div>
+        <div class="tag-row">
+          <button class="btn tiny danger" id="dev-amr-generic-remove">🚪 Retirer sur le serveur</button>
+          <button class="btn tiny danger" id="dev-amr-generic-reset">🧹 Réinitialiser la ligue sur le serveur</button>
+        </div>
+        <small>Les actions serveur utilisent le jeton développeur de cet appareil puis rafraîchissent les vues.</small>
+      </div>
+
+      <div id="dev-guest-tools" class="dev-card hidden">
+        <div class="section-title">MESSAGE DE CLAN / DISCUSSION</div>
+        <label>Message à diffuser aux membres</label>
+        <textarea id="dev-clan-text" rows="4" placeholder="Votre message pour la communauté."></textarea>
+        <div class="tag-row"><button class="btn tiny primary" id="dev-clan-send">Publier le message</button></div>
+        <small>Accès limité accordé par le développeur : aucun accès aux sources ni aux réglages du site.</small>
+      </div>
+
+      <div class="dev-card">
+        <div class="section-title">6 — ÉTAT DU TRAVAIL — Personnel</div>
+        <div id="dev-sync-status">Vérification en cours…</div>
+        <div class="tag-row"><button class="btn tiny" id="dev-sync-check">🔄 Vérifier la synchronisation</button></div>
+        <small>Ce tableau n'est visible que dans votre mode développeur.</small>
+      </div>
+
+      <div class="dev-card">
+        <div class="section-title">8 — AUTORISATIONS DE PARTAGE</div>
+        <small>Chaque membre qui veut partager l'application vous envoie une demande. Approuvez ou refusez ici.</small>
+        <div id="dev-share-requests" class="tag-row"></div>
+      </div>
+
+      <div class="dev-card">
+        <div class="section-title">9 — CONNEXIONS EN DIRECT</div>
+        <small>Chaque arrivée s'affiche ici avec un son dédié. Vous pouvez gérer le membre immédiatement.</small>
+        <div id="dev-live-joins" class="tag-row"></div>
+      </div>
+
+      <div class="dev-card">
+        <div class="section-title">10 — COMPTES MEMBRES <span id="dev-reset-badge" class="update-count hidden">0</span></div>
+        <small>Approuvez ou refusez les demandes, ou réinitialisez directement un mot de passe.</small>
+        <div class="input-row">
+          <input id="dev-reset-nick" type="text" placeholder="Pseudo du membre">
+          <input id="dev-reset-pass" type="password" placeholder="Nouveau mot de passe">
+          <button class="btn tiny primary" id="dev-reset-btn">Réinitialiser</button>
+        </div>
+        <div class="section-title">CODES EN ATTENTE</div>
+        <div id="dev-reset-requests" class="tag-row"></div>
+        <div class="input-row">
+          <input id="dev-demo-nick" type="text" placeholder="Pseudo du compte à marquer">
+          <button class="btn tiny" id="dev-demo-toggle">Basculer DÉMO / officiel</button>
+        </div>
+        <div class="tag-row">
+          <button class="btn tiny danger" id="dev-demo-purge">🧹 Purger les comptes démo/test</button>
+          <button class="btn tiny outline" id="dev-sessions-reset">♻️ Réinitialiser les sessions</button>
+        </div>
+        <small>Production : uniquement des comptes officiels en ligne. Un compte marqué démo n'apparaît ni dans la liste des membres ni dans les statistiques réelles.</small>
+      </div>
+
+      <div class="dev-card">
+        <div class="section-title">12 — PRÉSENCE EN LIGNE</div>
+        <small>Point vert et pseudo de connexion en direct. Actualisation, réinitialisation et retrait d'un membre.</small>
+        <div id="dev-presence-list" class="tag-row"></div>
+        <div class="input-row">
+          <input id="dev-presence-nick" type="text" placeholder="Pseudo du membre à retirer">
+        </div>
+        <div class="antidote-row">
+          <button class="btn tiny" id="dev-presence-refresh">🔄 Actualiser</button>
+          <button class="btn tiny" id="dev-presence-reset">🧹 Réinitialiser l'affichage</button>
+          <button class="btn tiny danger" id="dev-presence-remove">🚪 Retirer un membre</button>
+        </div>
+      </div>
+
+      <div class="dev-card">
+        <div class="section-title">11 — ARÈNES (ANTIDOTE)</div>
+        <small>Suppression effective des arènes créées et des participations. Aucune action sans bouton explicite.</small>
+        <div class="input-row">
+          <input id="dev-arena-id" type="number" placeholder="N° de l'arène">
+          <input id="dev-arena-nick" type="text" placeholder="Pseudo à retirer">
+        </div>
+        <div class="antidote-row">
+          <button class="btn tiny danger" id="dev-arena-delete">🗑 Supprimer l'arène</button>
+          <button class="btn tiny danger" id="dev-arena-leave">🚪 Retirer un joueur</button>
+          <button class="btn tiny danger" id="dev-arena-clear">🧹 Tout effacer</button>
+          <button class="btn tiny" id="dev-arena-reset">🔓 Déverrouiller les cases</button>
+        </div>
+        <div id="dev-arena-result" class="tag-row"></div>
+      </div>
+
+      <div class="dev-card">
+        <div class="section-title">11b — AMR LEAGUE (ANTIDOTE)</div>
+        <small>Retrait d'une inscription ou réinitialisation complète du tableau. Confirmation obligatoire, aucune donnée bloquée.</small>
+        <div class="input-row">
+          <input id="dev-amr-nick" type="text" placeholder="Pseudo AMR à retirer">
+        </div>
+        <div class="antidote-row">
+          <button class="btn tiny danger" id="dev-amr-remove">🚪 Retirer ce joueur</button>
+          <button class="btn tiny danger" id="dev-amr-reset">🧹 Réinitialiser la ligue</button>
+        </div>
+        <div id="dev-amr-result" class="tag-row"></div>
+      </div>
+
+      <div class="dev-card">
+        <div class="section-title">7 — SÉCURITÉ</div>
+        <small>Le code est demandé à chaque nouvelle session. Le token API reste uniquement sur le serveur, jamais dans l'application.</small>
+        <div class="tag-row"><button class="btn tiny danger" id="dev-quit">⏪ Verrouiller le mode développeur</button></div>
+      </div>
+    </section>
+
+    <div id="offline-banner" class="offline-banner hidden">
+      📴 Mode hors ligne — données enregistrées dans l'application.
+      <button id="offline-retry" class="btn tiny">Réessayer en ligne</button>
+    </div>
+
+    <div id="maint-banner" class="maint-banner hidden">
+      <div class="maint-row">
+        <span class="maint-orbit maint-orbit-left" aria-hidden="true">✦</span>
+        <span class="maint-dot" id="maint-dot"></span>
+        <span id="maint-text" class="maintenance-script"><span class="maint-brand">The Golden Beast</span> <span class="maint-live">est en maintenance</span></span>
+        <span id="maint-eta" class="maint-eta hidden"></span>
+        <span class="maint-orbit maint-orbit-right" aria-hidden="true">✦</span>
+      </div>
+      <small>Le chat reste ouvert.</small>
+    </div>
+
+    <main id="main">
+      <!-- ACCUEIL -->
+      <section class="screen active" data-screen="home">
+        <div class="hero">
+          <div class="hero-label">TABLEAU DE BORD</div>
+          <h2>Bienvenue, <span>Commander</span></h2>
+          <p>Votre analyseur de compte et générateur de decks propulsé par un moteur de règles intelligent.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-go="analyze">Analyser mon compte</button>
+            <button class="btn outline" data-go="decks">Générer un deck</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-icon">🏆</span><b id="home-trophies">—</b><small>Trophées</small></div>
+          <div class="stat-card"><span class="stat-icon">⚔️</span><b id="home-winrate">—</b><small>Winrate</small></div>
+          <div class="stat-card"><span class="stat-icon">🃏</span><b id="home-cards">—</b><small>Cartes</small></div>
+        </div>
+
+        <div class="section-title">META DU MOMENT <span class="live-tag">LIVE</span>
+          <button class="info-btn" id="btn-meta-info">?</button>
+        </div>
+        <div id="meta-explain" class="card hidden">
+          <p><b>C'est quoi ?</b> Le résumé de vos <b>30 derniers combats</b> récupérés sur l'API officielle Clash Royale. Pour chaque match, l'application lit les 8 cartes de l'adversaire, repère sa <b>win condition</b> (Cochon, Golem, Fût à gobelins…) et compte vos victoires et défaites contre elle.</p>
+          <p><b>Pourquoi je l'ai créé ?</b> Pour vous dire quels archétypes vous croisez le plus et quelles réponses préparer, au lieu de deviner. C'est la partie « intelligence » de l'application : vous voyez vos vrais matchups, pas une liste générale.</p>
+          <p><b>« LIVE » veut dire quoi ?</b> Les données viennent de <b>votre vrai compte</b> via le serveur (endpoint <code>/players/{tag}/battlelog</code>). En <b>mode Démo</b>, elles viennent du snapshot enregistré dans l'application — donc sans connexion. Le badge est toujours affiché mais la source change selon le mode choisi dans l'onglet Analyse.</p>
+          <p><b>Ça change tout seul ?</b> <b>Non, pas en temps réel.</b> La méta se recalcule quand vous appuyez sur <b>Analyser</b>. Supercell publie le combat dans le battlelog après la partie : il faut donc relancer une analyse pour voir les nouveaux matchs.</p>
+          <p><b>Qu'est-ce qui est vraiment temps réel ?</b> La messagerie et la liste des membres connectés (actualisées toutes les 2,5 s), le Finder de tournois (cache de 2 min) et le bandeau de maintenance (vérifié toutes les 10 s). Les statistiques de combat, elles, sont à rafraîchir manuellement.</p>
+        </div>
+        <div id="meta-list" class="meta-list"></div>
+
+        <div class="section-title">ACCÈS RAPIDE</div>
+        <div class="quick-grid">
+          <button class="quick" data-go="analyze"><span>🔍</span>Audit du deck</button>
+          <button class="quick" data-go="decks"><span>🧠</span>Decks IA</button>
+          <button class="quick" data-go="online"><span>👥</span>Membres</button>
+          <a class="quick" href="/mobile/install/"><span>🤖</span>Installer</a>
+          <a class="quick" href="/mobile/iphone/"><span>📲</span>iPhone</a>
+          <button class="quick" data-go="about"><span>⭐</span>À propos</button>
+        </div>
+      </section>
+
+      <!-- ANALYSE -->
+      <section class="screen" data-screen="analyze">
+        <div class="page-head"><h2>Audit du compte</h2><p>Analyse structurée de votre deck et de vos combats.</p></div>
+        <div class="card form-card">
+          <label>Tag joueur</label>
+          <div class="input-row">
+            <input id="tag-input" type="text" placeholder="#ABC123" autocomplete="off" spellcheck="false">
+            <button class="btn primary" id="btn-analyze">Analyser</button>
+          </div>
+          <small id="form-hint">Les données sont récupérées depuis l'API officielle via le serveur. Si le serveur est indisponible, le snapshot enregistré dans l'application est utilisé automatiquement.</small>
+          <small>Astuce : saisissez votre propre tag (ex. <b>#ABC123</b> ou <b>ABC123</b>) — le <b>#</b> est ajouté automatiquement.</small>
+        </div>
+        <div id="analyze-results"></div>
+        <div class="card form-card">
+          <div class="section-title">COMPARATEUR — 2 JOUEURS EN DIRECT</div>
+          <div class="dual-inputs">
+            <input id="dual-a" type="text" placeholder="Tag du joueur A (ex. #ABC123)">
+            <input id="dual-b" type="text" placeholder="Tag du joueur B">
+            <button class="btn primary" id="btn-dual">Comparer</button>
+          </div>
+          <small>Affiche les deux profils côte à côte : trophées, niveau roi, deck actuel et coût moyen.</small>
+          <div id="dual-results" class="dual-grid"></div>
+        </div>
+      </section>
+
+      <!-- DECKS -->
+      <section class="screen" data-screen="decks">
+        <div class="page-head"><h2>Générateur intelligent</h2><p>Quatre façons de créer le deck parfait, adaptées à votre collection.</p></div>
+
+        <div class="deck-block" id="deck-block-ai">
+          <div class="deck-block-head"><span class="deck-block-num">1</span>
+            <div><h3>Génération de decks par intelligence artificielle</h3>
+              <p>Des suggestions variées construites à partir de votre profil et de vos contraintes.</p></div>
+          </div>
+          <div class="wizard-card">
+            <button class="btn primary wide" id="wiz-generate">✨ Générer des decks intelligents</button>
+            <small>À partir de vos cartes et de vos cartes verrouillées. Règles officielles respectées.</small>
+            <div id="wizard-suggestions"></div>
+          </div>
+          <div id="deck-analysis" class="deck-analysis"></div>
+        </div>
+
+        <div class="deck-block" id="deck-block-lock">
+          <div class="deck-block-head"><span class="deck-block-num">2</span>
+            <div><h3>Génération de decks en verrouillant des cartes</h3>
+              <p>Choisissez vos cartes : elles sont placées dans les 8 cases et le reste est complété automatiquement.</p></div>
+          </div>
+          <div class="card form-card">
+            <label class="strategy-label" for="strategy-select">Stratégie</label>
+            <select id="strategy-select">
+              <option value="">Automatique</option>
+              <option value="cycle">Cycle rapide</option>
+              <option value="beatdown">Beatdown</option>
+              <option value="control">Contrôle</option>
+              <option value="siege">Siège</option>
+              <option value="bridge_spam">Bridge spam</option>
+              <option value="miner_chip">Miner chip</option>
+            </select>
+            <p id="strategy-help" class="strategy-help" data-no-i18n></p>
+            <details class="picker-advanced">
+              <summary>Saisie manuelle (avancé)</summary>
+              <div class="picker-advanced-body">
+                <label for="lock-input">Cartes à conserver</label>
+                <input id="lock-input" type="text" placeholder="Ex. : hog_rider, fireball">
+                <label for="exclude-input">Cartes à écarter</label>
+                <input id="exclude-input" type="text" placeholder="Ex. : golem, lightning">
+              </div>
+            </details>
+            <div class="deck-workspace">
+              <div class="deck-workspace-col deck-workspace-builder">
+                <div class="section-title">MON DECK EN COURS</div>
+                <div id="deck-limits" class="deck-limits"></div>
+                <div class="deck-layout-row"><small>Disposition</small>
+                  <button class="seg-btn active" data-deck-layout="horizontal">4 × 2</button>
+                  <button class="seg-btn" data-deck-layout="vertical">2 × 4</button>
+                  <button class="seg-btn clear-deck" id="deck-clear" title="Vider les 8 cases et effacer les surlignages jaunes">Vider</button>
+                </div>
+                <div id="deck-builder" class="deck-builder"></div>
+              </div>
+              <div class="deck-workspace-col deck-workspace-picker">
+                <div class="section-title">SÉLECTION DES CARTES</div>
+                <div class="picker-toolbar">
+                  <button class="seg-btn active" data-pick="lock" title="Conserver ces cartes dans le deck">Conserver</button>
+                  <button class="seg-btn" data-pick="exclude" title="Écarter ces cartes du deck">Écarter</button>
+                  <button class="seg-btn" data-pick="build" title="Composer le deck carte par carte">Composer</button>
+                  <small id="pick-hint">Cliquez sur une carte pour l'ajouter à la sélection</small>
+                </div>
+                <div class="seg" id="picker-filter">
+                  <button class="seg-btn active" data-filter="all">Toutes les formes</button>
+                  <button class="seg-btn" data-filter="evo">Évolutions</button>
+                  <button class="seg-btn" data-filter="hero">Héros</button>
+                </div>
+                <div class="seg" id="picker-type">
+                  <button class="seg-btn active" data-type="all">Toutes les cartes</button>
+                  <button class="seg-btn" data-type="troop">Troupes</button>
+                  <button class="seg-btn" data-type="spell">Sorts</button>
+                  <button class="seg-btn" data-type="building">Bâtiments</button>
+                </div>
+                <div class="sort-row">
+                  <label for="picker-sort">Trier par</label>
+                  <select id="picker-sort">
+                    <option value="name">Nom (A-Z)</option>
+                    <option value="elixir-asc">Élixir croissant</option>
+                    <option value="elixir-desc">Élixir décroissant</option>
+                    <option value="level-desc">Niveau (plus haut)</option>
+                    <option value="rarity">Rareté</option>
+                  </select>
+                </div>
+                <div id="card-picker" class="card-picker"></div>
+              </div>
+            </div>
+            <div id="auto-decks" class="auto-decks"></div>
+          </div>
+        </div>
+
+        <div class="deck-block" id="deck-block-simple">
+          <div class="deck-block-head"><span class="deck-block-num">3</span>
+            <div><h3>Génération de decks tout simplement</h3>
+              <p>Des lots illimités de 5 decks variés, modifiables, avec lien et QR code.</p></div>
+          </div>
+          <div class="gen-source-row">
+            <label for="gen-source">Cartes utilisées</label>
+            <select id="gen-source">
+              <option value="owned">Mes cartes (niveau actuel)</option>
+              <option value="all">Toutes les cartes du jeu</option>
+              <option value="level">Selon mon niveau de roi</option>
+            </select>
+            <label for="gen-archetype">Archétype</label>
+            <select id="gen-archetype" aria-label="Filtrer la génération par archétype">
+              <option value="all">Tous les archétypes</option>
+              <option value="cycle">Cycle rapide</option>
+              <option value="control">Contrôle</option>
+              <option value="beatdown">Beatdown</option>
+              <option value="bait">Appât</option>
+              <option value="bridge_spam">Bridge spam</option>
+            </select>
+          </div>
+          <p class="gen-note">Règles appliquées : 8 cartes, au plus 2 évolutions, 2 héros maximum (dont 1 champion) et 3 cartes spéciales au total. Les formes spéciales ne sont ajoutées que si la carte les possède réellement. Cliquez autant de fois que vous voulez : chaque lot apporte 5 nouveaux decks.</p>
+          <div class="gen-actions"><button class="btn primary" id="btn-generate">✨ Générer 5 decks</button><button class="btn tiny" id="btn-generate-reset">Réinitialiser</button></div>
+          <p id="gen-count" class="gen-count"></p>
+          <div id="decks-results" data-no-i18n></div>
+        </div>
+
+        <div class="deck-block" id="deck-block-strategy">
+          <div class="deck-block-head"><span class="deck-block-num">4</span>
+            <div><h3>Génération de decks par stratégie</h3>
+              <p>Huit decks par archétype, repliables, avec ouverture directe dans Clash Royale.</p></div>
+          </div>
+          <div id="strategy-guide" class="strategy-guide" data-no-i18n></div>
+        </div>
+      </section>
+
+      <!-- TOURNOIS -->
+      <section class="screen" data-screen="tournaments">
+        <div class="page-head"><h2>Tournois Gratuits</h2><p>Annonces des tournois de la communauté The Golden Beast.</p></div>
+        <button class="btn tiny danger hidden" id="btn-purge-examples">🧹 Purger les tournois d'exemple</button>
+        <div class="card" style="border-color:var(--gold-dark);background:#fff8e1">
+          <div class="section-title">COMMENT ÇA MARCHE VRAIMENT</div>
+          <p style="font-size:11px;line-height:1.55;margin:0">
+            1️⃣ Dans <b>Clash Royale</b>, ouvre l'onglet <b>Tournois</b> puis <b>Créer un tournoi</b> (gratuit, 0 gemme).<br>
+            2️⃣ Copie le <b>vrai tag du jeu</b> (ex. <b>#ABC123</b>) affiché dans le tournoi créé.<br>
+            3️⃣ Colle ce tag ici dans « Publier un tournoi » pour l'annoncer à tes amis.<br>
+            4️⃣ Tes amis copient le tag ici et le collent dans Clash Royale → Tournois pour rejoindre.<br>
+            5️⃣ 🗑️ Pour retirer une annonce, clique sur <b>Supprimer</b> sur un tournoi que tu as publié. L'administrateur peut supprimer n'importe quel tournoi.
+          </p>
+          <small style="display:block;margin-top:8px;color:var(--red)">
+            ⚠️ Un tag saisi ici ne crée rien dans Clash Royale : le tournoi doit d'abord exister dans le jeu.
+            L'API Supercell ne permet pas de créer de tournoi, seulement de les consulter.
+          </small>
+        </div>
+        <div class="seg" id="finder-tabs">
+          <button class="seg-btn active" data-view="community">Ma communauté</button>
+          <button class="seg-btn" data-view="finder">🏆 Tournoi spécial Blackbeast</button>
+        </div>
+        <div id="finder-panel" class="hidden">
+          <div class="card form-card">
+            <div class="input-row">
+              <small style="flex:1">Tournois ouverts et gratuits du tournoi spécial The Golden Beast, détectés via l'API officielle Supercell.</small>
+              <button class="btn outline" id="btn-finder-refresh">Actualiser</button>
+            </div>
+          </div>
+          <div id="finder-list"></div>
+        </div>
+        <div id="community-panel">
+        <div class="card form-card">
+          <label>Publier un tournoi</label>
+          <input id="t-title" type="text" placeholder="Nom du tournoi">
+          <div class="input-row">
+            <input id="t-tag" type="text" placeholder="#TBBEAST">
+            <select id="t-mode">
+              <option value="1v1">Combat 1v1</option>
+              <option value="2v2">Combat 2v2</option>
+            </select>
+          </div>
+          <label>Mot de passe (optionnel — laisse vide pour un tournoi gratuit)</label>
+          <input id="t-password" type="text" placeholder="Gratuit · 0 gemme · libre d'accès">
+          <div class="input-row">
+            <input id="t-capacity" type="number" value="50" min="50">
+            <button class="btn primary" id="btn-create-t">Publier</button>
+          </div>
+          <small>Tournoi officiellement gratuit : aucune gemme requise. Seul le tag court est copié.</small>
+        </div>
+        <div class="seg" id="tournament-filter">
+          <button class="seg-btn active" data-mode="all">Tous</button>
+          <button class="seg-btn" data-mode="1v1">1v1</button>
+          <button class="seg-btn" data-mode="2v2">2v2</button>
+        </div>
+        <div class="card form-card">
+          <label>Synchroniser un combat (après une partie)</label>
+          <div class="input-row">
+            <input id="sync-tag" type="text" placeholder="#ABC123 (votre tag)">
+            <button class="btn outline" id="btn-sync">Vérifier</button>
+          </div>
+          <small>Le résultat est détecté depuis ton battlelog officiel (victoire/défaite selon les couronnes).</small>
+          <div id="sync-result"></div>
+        </div>
+        <div id="tournament-list"></div>
+        </div>
+      </section>
+
+      <!-- ARÈNES : tournois 1v1 / 2v2 avec arbre -->
+      <section class="screen" data-screen="arena">
+        <div class="page-head"><h2>Arènes 1v1 &amp; 2v2</h2><p>Organisez un tournoi entre membres, même quand l'administrateur est absent.</p></div>
+        <div class="card form-card">
+          <div class="section-title">CRÉER UNE ARÈNE</div>
+          <input id="arena-title" type="text" placeholder="Nom du tournoi (ex. Tomate &amp; Brenchong)">
+          <div class="input-row">
+            <select id="arena-mode"><option value="1v1">1v1 — 8 joueurs</option><option value="2v2">2v2 — 8 équipes</option></select>
+            <button class="btn primary" id="btn-arena-create">Créer</button>
+          </div>
+          <div class="input-row">
+            <input id="arena-nick" type="text" placeholder="Votre pseudo (du chat)">
+            <input id="arena-partner" type="text" placeholder="Partenaire (2v2)">
+            <select id="arena-slot" aria-label="Choisir une case">
+              <option value="">Case libre</option>
+              <option value="1">Case 1</option><option value="2">Case 2</option>
+              <option value="3">Case 3</option><option value="4">Case 4</option>
+              <option value="5">Case 5</option><option value="6">Case 6</option>
+              <option value="7">Case 7</option><option value="8">Case 8</option>
+            </select>
+          </div>
+          <div class="input-row">
+            <button class="btn outline" id="btn-arena-join">Rejoindre</button>
+            <button class="btn primary" id="btn-arena-lock">✅ Valider / Bloquer ma place</button>
+            <button class="btn tiny outline" id="btn-arena-quit">🚪 Quitter l'arène</button>
+          </div>
+          <small>8 places. Choisissez votre case, verrouillez-la, puis le combat démarre quand toutes les cases sont prêtes. Le vainqueur reçoit la 👑 couronne.</small>
+        </div>
+        <div class="card amr-card">
+          <div class="section-title">🏆 AMR LEAGUE ROYAL</div>
+          <p class="amr-intro">Mini-championnat AMR — duels 1v1. Pas de cash prize pour l'instant : on prend la température. 10 joueurs minimum.</p>
+          <div class="amr-rules">
+            <div><b>Duel</b><span>Chaque combat se joue en 1v1.</span></div>
+            <div><b>Victoire</b><span>3 points · +1 si gagné sans perdre un jeu (3-0).</span></div>
+            <div><b>Défaite</b><span>0 point · +1 si au moins un jeu remporté (2-3).</span></div>
+            <div><b>Couronnes</b><span>La différence de couronnes est prise en compte : 3-0 ou 3-2 = +4, réduit si un set est perdu.</span></div>
+          </div>
+          <div class="input-row">
+            <input id="amr-nick" type="text" placeholder="Votre pseudo pour participer">
+            <button class="btn primary" id="amr-join">Je participe</button>
+          </div>
+          <div id="amr-standings" class="amr-standings"></div>
+          <div class="section-title">TABLEAU DES DUELS</div>
+          <div id="amr-bracket" class="amr-bracket"></div>
+        </div>
+
+        <div class="card gb-arena-info" id="arena-local-info" data-no-i18n></div>
+        <div class="card gb-arena-info" id="amr-local-info" data-no-i18n></div>
+
+        <button class="btn tiny outline" id="btn-standings-sim" aria-controls="sim-card-wrap" aria-expanded="false">🧮 Ouvrir le simulateur de points</button>
+        <div id="sim-card-wrap" class="hidden">
+          <div class="card gb-sim-card">
+            <div class="section-title">SIMULATEUR DE POINTS — LOCAL</div>
+            <small>Notes et points fictifs rangés uniquement sur cet appareil. Aucun résultat n'est envoyé au serveur.</small>
+            <div class="input-row">
+              <input id="sim-name" type="text" placeholder="Nom ou pseudo">
+              <input id="sim-points" type="number" min="0" max="99" value="0" aria-label="Points à ajouter">
+              <button class="btn tiny primary" id="sim-add">Ajouter</button>
+            </div>
+            <div id="sim-list" class="sim-list"></div>
+            <div class="tag-row">
+              <button class="btn tiny danger" id="sim-reset">Réinitialiser la simulation</button>
+              <button class="btn tiny" id="sim-close">Fermer le simulateur</button>
+            </div>
+          </div>
+        </div>
+        <div id="arena-list" data-no-i18n></div>
+        <div id="arena-detail" data-no-i18n></div>
+      </section>
+
+      <!-- EN LIGNE -->
+      <section class="screen" data-screen="online">
+        <div class="page-head"><h2>Communauté</h2><p>Membres connectés et messagerie en temps réel.</p></div>
+        <div class="card form-card">
+          <div id="member-auth-form">
+            <label>Votre pseudo</label>
+            <input id="nick-input" type="text" placeholder="Votre pseudo" autocomplete="username">
+            <label>Mot de passe</label>
+            <input id="password-input" type="password" placeholder="Votre mot de passe" autocomplete="current-password">
+            <div class="input-row">
+              <button class="btn primary" id="btn-join">Se connecter</button>
+              <button class="btn tiny outline" id="btn-register">Créer un compte officiel</button>
+            </div>
+            <div id="auth-hint" class="auth-hint">Connexion par Gmail bientôt disponible — utilisez votre pseudo et votre mot de passe.</div>
+          </div>
+          <div id="member-session" class="member-session hidden"></div>
+          <button class="btn tiny outline" id="btn-forgot">🔑 Mot de passe oublié ?</button>
+          <div id="forgot-box" class="hidden">
+            <input id="forgot-nick" type="text" placeholder="Votre pseudo">
+            <button class="btn tiny" id="btn-forgot-send">Envoyer le code</button>
+            <button class="btn tiny outline hidden" id="btn-forgot-email">📧 Réinitialiser par email</button>
+            <div class="input-row">
+              <input id="forgot-code" type="text" placeholder="Code à 6 chiffres">
+              <input id="forgot-pass" type="password" placeholder="Nouveau mot de passe">
+            </div>
+            <button class="btn tiny primary" id="btn-forgot-confirm">Confirmer le nouveau mot de passe</button>
+          </div>
+          <div id="reset-email-box" class="hidden">
+            <input id="reset-email-pass" type="password" placeholder="Nouveau mot de passe">
+            <button class="btn tiny primary" id="btn-reset-email-confirm">Valider le nouveau mot de passe</button>
+          </div>
+          <button class="btn tiny outline" id="btn-dev-request">🔑 Demander un accès développeur</button>
+          <button class="btn tiny outline hidden" id="btn-show-hidden">👁 Éléments masqués (0)</button>
+          <div class="seg">
+            <button class="seg-btn active" data-tab="members">Membres</button>
+            <button class="seg-btn" data-tab="chat">Messagerie</button>
+          </div>
+        </div>
+        <div id="admin-panel" class="admin-panel hidden">
+          <div class="section-title">🛡️ ADMINISTRATION</div>
+          <div id="admin-actions"></div>
+        </div>
+        <div id="presence-band" class="presence-band" data-no-i18n>
+          <span class="presence-dot online"></span>
+          <b id="online-count-text">0 en ligne</b>
+          <div id="presence-names" class="presence-names"></div>
+        </div>
+        <div id="online-members" data-no-i18n></div>
+        <div id="online-chat" class="hidden" data-no-i18n>
+          <div class="chat-admin hidden" id="chat-admin">
+            <button class="chat-admin-btn" id="btn-chat-admin">☰</button>
+            <div class="chat-admin-menu hidden" id="chat-admin-menu"></div>
+          </div>
+          <label>Salon</label>
+          <select id="chat-channel">
+            <option value="général">#général</option>
+            <option value="partage-decks">#partage-decks</option>
+            <option value="tournois-gratuits">#tournois-gratuits</option>
+            <option value="aide-bot">#aide-bot</option>
+            <option value="enregistrés">Messages enregistrés (privé)</option>
+          </select>
+          <div id="chat-messages" class="chat-messages"></div>
+          <button id="chat-scroll-top" class="chat-scroll-top hidden">↑ Remonter</button>
+          <div class="chat-compose">
+            <button class="icon-btn" id="btn-image" title="Photo">🖼️</button>
+            <button class="icon-btn" id="btn-video" title="Vidéo">🎬</button>
+            <button class="icon-btn" id="btn-voice" title="Note vocale">🎙️</button>
+            <button class="icon-btn" id="btn-file" title="Fichier">📎</button>
+            <input id="chat-input" type="text" placeholder="Écrire un message…">
+            <button class="btn primary small" id="btn-send">➤</button>
+            <input id="image-input" type="file" accept="image/*" hidden>
+            <input id="video-input" type="file" accept="video/*" hidden>
+            <input id="file-input" type="file" accept=".pdf,.zip,.txt,.json,.csv,.cfg,.md" hidden>
+          </div>
+          <div id="voice-hint" class="voice-hint hidden">Enregistrement… appuyez pour arrêter</div>
+        </div>
+      </section>
+
+      <!-- À PROPOS -->
+      <section class="screen" data-screen="about">
+        <div class="about-hero">
+          <div class="avatar-wrap">
+            <div class="emblem-gold" role="img" aria-label="Emblème The Golden Beast">
+              <svg class="crown-svg medium"><use href="#crown-symbol"></use></svg>
+            </div>
+          </div>
+          <h2 class="script">The Golden Beast</h2>
+          <div class="about-welcome">Bienvenue dans l'univers The Golden Beast</div>
+          <p>Créateur · Développeur · Stratège Clash Royale</p>
+        </div>
+
+        <div class="card about-card">
+          <div class="section-title">L'APPLICATION</div>
+          <p>Clash Intelligence analyse votre compte, vos cartes et vos combats pour vous proposer des decks clairs et efficaces.</p>
+          <p>Choisissez vos cartes, découvrez les synergies et jouez avec les stratégies les plus fiables.</p>
+        </div>
+
+        <div class="card about-card about-update-card" data-no-i18n>
+          <div class="section-title">MISES À JOUR AUTOMATIQUES</div>
+          <div class="about-update-row"><span class="about-update-icon">⬆️</span><span id="about-update-status">Aucune nouvelle version (v2.3.1).</span></div>
+          <div class="up-track"><i id="about-update-bar"></i></div>
+          <div class="about-update-note" id="about-update-note">Vérification automatique depuis la dernière release publique GitHub.</div>
+        </div>
+
+        <div class="card about-card about-check-card" data-no-i18n>
+          <div class="section-title">RECHERCHER MANUELLEMENT</div>
+          <button class="btn primary wide about-check-btn" id="btn-check-updates">Vérifier les mises à jour</button>
+        </div>
+
+        <div class="card about-card suggestions-card" id="suggestions-card">
+          <div class="section-title">SUGGESTIONS PROFESSIONNELLES</div>
+          <p>Cochez les vérifications à réaliser. Votre sélection est conservée localement sur cet appareil.</p>
+          <div id="suggestions-list" class="suggestions-list"></div>
+          <div class="suggestions-footer"><span id="suggestions-count">0 sélectionnée(s)</span><button class="btn tiny primary" id="btn-suggestions-save">💾 Enregistrer mes suggestions</button></div>
+        </div>
+
+        <div class="card about-card">
+          <div class="section-title">INSTALLER L'APPLICATION</div>
+          <p>Scannez le code de votre appareil, ou envoyez le lien sur WhatsApp.</p>
+          <div class="qr-grid">
+            <div class="qr-item">
+              <b>🤖 Android — APK</b>
+              <img src="assets/qr-android.png" alt="QR code installation Android" class="about-qr">
+              <button class="btn tiny primary" id="about-android-install">📥 Installer la mise à jour native</button>
+              <button class="btn tiny outline" id="about-android-github">🐙 Télécharger sur GitHub</button>
+            </div>
+            <div class="qr-item">
+              <b>🍎 iPhone — PWA</b>
+              <img src="assets/qr-iphone.png" alt="QR code installation iPhone" class="about-qr">
+              <a class="btn tiny outline" href="/mobile/iphone/">Guide iPhone</a>
+              <button class="btn tiny outline" id="about-ios-github">🐙 Voir sur GitHub</button>
+            </div>
+          </div>
+          <button class="btn tiny outline" id="btn-ios-install">📲 Voir les étapes d'installation</button>
+          <a class="btn tiny outline" href="/mobile/install/">🧾 Page d'installation complète</a>
+        </div>
+
+        <div class="card about-card">
+          <div class="section-title">CONTACT</div>
+          <div class="socials">
+            <a class="social green" href="https://wa.me/96171291856" target="_blank"><span class="brand-icon"><img src="assets/social/whatsapp.png" alt="WhatsApp"></span><div><b>WhatsApp</b><small>+961 71 291 856</small></div></a>
+            <a class="social pink" href="https://www.tiktok.com/@youuseftuto14" target="_blank"><span class="brand-icon"><img src="assets/social/tiktok.png" alt="TikTok"></span><div><b>TikTok</b><small>@youuseftuto14</small></div></a>
+            <a class="social red" href="https://www.youtube.com/@yousefnetcom" target="_blank"><span class="brand-icon"><img src="assets/social/youtube.png" alt="YouTube"></span><div><b>YouTube</b><small>@yousefnetcom</small></div></a>
+          </div>
+          <div class="rate-card">
+            <b>Vous aimez l'application ?</b>
+            <div class="rate-row">
+              <button id="rate-like" title="J'aime">👍 <span id="rate-likes">0</span></button>
+              <button id="rate-dislike" title="Je n'aime pas">👎 <span id="rate-dislikes">0</span></button>
+            </div>
+            <small>Votre avis nous aide à améliorer l'application.</small>
+            <button class="btn tiny outline" id="rate-share">🔗 Partager l'application</button>
+          </div>
+        </div>
+
+        <div class="about-seal">
+          <span class="seal-title">THE GOLDEN BEAST</span>
+          <span class="seal-crown"><svg class="crown-svg"><use href="#crown-symbol"></use></svg></span>
+          <p id="about-version">Version 1.0.0</p>
+          <p><a href="/privacy/" target="_blank">Politique de confidentialité</a> · © 2026 The Golden Beast</p>
+        </div>
+
+        <div class="hidden" id="about-technical">
+          <label>Serveur communauté</label>
+          <input id="server-input" type="text" value="http://127.0.0.1:5001" spellcheck="false">
+          <label>Token API Clash Royale — administrateur uniquement</label>
+          <input id="token-input" type="password" placeholder="Laissez vide si vous êtes membre" spellcheck="false" readonly>
+          <div id="token-notice" class="token-notice hidden">The Golden Beast</div>
+          <button class="btn outline wide" id="btn-save-settings">Enregistrer les paramètres</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-go="home" class="active"><span>🏠</span>Accueil</button>
+      <button data-go="analyze"><span>🔍</span>Analyse</button>
+      <button data-go="decks"><span>🧠</span>Decks</button>
+      <button data-go="tournaments"><span>🏆</span>Tournois</button>
+      <button data-go="arena"><span>⚔️</span>Arènes</button>
+      <button data-go="online"><span>👥</span>En ligne</button>
+      <button data-go="about"><span>⭐</span>À propos</button>
+    </nav>
+  </div>
+
+  <div id="swap-modal" class="swap-modal hidden" role="dialog" aria-modal="true" aria-label="Remplacer une carte">
+    <div class="swap-box">
+      <div class="swap-head"><b>Remplacer une carte</b><button id="swap-close" title="Fermer">✕</button></div>
+      <input id="swap-search" type="text" placeholder="Rechercher une carte en français…">
+      <div id="swap-list" class="swap-list"></div>
+    </div>
+  </div>
+
+  <!-- Remplacement local d'une case du deck builder (même rôle ou élixir proche). -->
+  <div id="replacement-panel" class="gb-modal hidden" role="dialog" aria-modal="true" aria-label="Remplacer une carte du deck">
+    <div class="gb-modal-box compact">
+      <div class="gb-modal-head"><b id="replacement-title">Remplacer une carte</b><button id="replacement-close" aria-label="Fermer">✕</button></div>
+      <p class="gb-modal-note">Candidates de même rôle ou d'élixir proche. Les plafonds officiels restent appliqués.</p>
+      <div id="replacement-list" class="replacement-list"></div>
+      <div class="tag-row"><button type="button" id="replacement-remove" class="btn tiny danger">🗑 Retirer la carte du deck</button></div>
+    </div>
+  </div>
+
+  <!-- Comparateur de deux decks générés. -->
+  <div id="compare-modal" class="gb-modal hidden" role="dialog" aria-modal="true" aria-label="Comparer deux decks">
+    <div class="gb-modal-box">
+      <div class="gb-modal-head"><b>⚖️ Comparer deux decks</b><button id="compare-close" aria-label="Fermer">✕</button></div>
+      <div class="input-row"><label for="compare-select">Second deck</label><select id="compare-select"></select></div>
+      <div id="compare-view" class="compare-view"></div>
+    </div>
+  </div>
+
+  <!-- Notes locales d'un deck généré. -->
+  <div id="note-modal" class="gb-modal hidden" role="dialog" aria-modal="true" aria-label="Note du deck">
+    <div class="gb-modal-box compact">
+      <div class="gb-modal-head"><b id="note-title">Note personnelle</b><button id="note-close" aria-label="Fermer">✕</button></div>
+      <textarea id="note-text" rows="5" placeholder="Votre note reste sur cet appareil."></textarea>
+      <div class="tag-row"><button class="btn tiny primary" id="note-save">Enregistrer</button></div>
+    </div>
+  </div>
+
+  <!-- Testeur de notification local (style membre / client). -->
+  <div id="notif-tester" class="gb-modal hidden" role="dialog" aria-modal="true" aria-label="Testeur de notification">
+    <div class="gb-modal-box compact">
+      <div class="gb-modal-head"><b>🔔 Aperçu d'une notification</b><button id="notif-close" aria-label="Fermer">✕</button></div>
+      <div id="notif-preview" class="notif-preview">Aucune notification de test.</div>
+      <div class="tag-row">
+        <button class="btn tiny primary" data-notif-style="member">Style membre</button>
+        <button class="btn tiny" data-notif-style="client">Style client</button>
+      </div>
+      <p class="gb-modal-note">Aperçu local uniquement : aucun message n'est diffusé aux autres membres.</p>
+    </div>
+  </div>
+
+  <button id="bot-fab" class="bot-fab" title="Guide The Golden Beast">🤖</button>
+  <div id="bot-panel" class="bot-panel hidden">
+    <div class="bot-head"><span>🤖 THE GOLDEN BEAST — ASSISTANT</span><button id="bot-close" title="Fermer">✕</button></div>
+    <div class="bot-about">
+      <b>À propos — ce que je peux faire pour vous</b>
+      <p>Je vous guide pas à pas dans l'application : analyser un compte, créer un deck équilibré, suivre les tournois et installer l'application. Choisissez une destination ou tapez une commande ci-dessous.</p>
+    </div>
+    <div class="bot-quick">
+      <button data-bot-go="analyze">🔍 Analyser</button>
+      <button data-bot-go="decks">🧠 Decks</button>
+      <button data-bot-go="tournaments">🏆 Tournois</button>
+      <button data-bot-go="about">⭐ À propos</button>
+    </div>
+    <div id="bot-content" class="bot-content"></div>
+    <div class="chat-compose">
+      <input id="bot-input" type="text" placeholder="/aide, /deck #TAG, /tournois...">
+      <button class="btn primary small" id="bot-send">➤</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="voice-overlay" class="voice-overlay hidden">
+    <div class="voice-pulse">🎙️</div>
+    <div>Enregistrement en cours…</div>
+    <button class="btn danger" id="btn-stop-voice">Arrêter et envoyer</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/french.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/annotate.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/gb-core.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/gb-decks.js"></script>
+  <script src="js/gb-arena.js"></script>
+  <script src="js/gb-dev.js"></script>
+  <script src="js/gb-builder-advanced.js"></script>
+  <script src="js/gb-presence-advanced.js"></script>
+  <script src="js/gb-member-advanced.js"></script>
+  <script src="js/gb-dev-advanced.js"></script>
+  <script src="js/gb-meta-explorer.js"></script>
+  <script src="js/gb-profile-clan.js"></script>
+  <script src="js/gb-war-arena-events.js"></script>
+  <script src="js/gb-generator-social.js"></script>
+  <script src="js/gb-finishing-advanced.js"></script>
+  <script src="js/gb-launcher-dock.js"></script>
+  <script src="js/gb-ui-integration.js"></script>
+  <script src="js/gb-restore-finder.js"></script>
+  <script src="js/gb-deck-radar.js"></script>
+</body>
+</html>
