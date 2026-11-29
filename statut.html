@@ -37,7 +37,7 @@
   <section><div class="hero" style="padding-top:34px"><span class="eyebrow">Statut</span><h1><span>Services en ligne</span></h1><p>Ces états sont vérifiés directement depuis votre navigateur. Aucune valeur n’est inventée.</p></div>
   <div class="grid">
     <div class="card"><h3>🌐 Site officiel</h3><p id="statusSite">Vérification…</p><span class="tag">GitHub Pages</span></div>
-    <div class="card"><h3>🐉 The Golden Beast</h3><p id="statusBeast">Vérification…</p><span class="tag w">Application live</span></div>
+    <div class="card"><h3>🐉 The Golden Beast</h3><p id="statusBeast">Vérification…</p><span class="tag g">Application intégrée au site</span></div>
   </div>
   <section><h2>📈 Historique des vérifications</h2><p>Cet historique est conservé localement dans votre navigateur : aucune donnée n'est envoyée.</p><div id="uptimeHistory">Aucune vérification enregistrée pour le moment.</div></section>
   <div class="banner">En cas d’indisponibilité, consultez <a href="blog.html">les actualités</a> et le <a href="https://github.com/yousseftuto14/changelog">changelog</a>.</div></section>
@@ -83,7 +83,7 @@
       ['ressources.html','Ressources','documentation bibliographie liens'],
       ['communaute.html','Communauté','Discord WhatsApp GitHub'],
       ['captures.html','Captures','images icônes app'],
-      ['changelog.html','Changelog','versions historique 5.7.0 3.15.0'],
+      ['changelog.html','Changelog','versions historique 5.8.0 3.17.0'],
       ['gallery.html','Galerie','images cartes Clash Royale'],
       ['faq.html','FAQ','questions fréquentes installation'],
       ['cv.html','CV','profil parcours compétences'],
@@ -92,7 +92,8 @@
       ['guides.html','Guides d’installation','installer exe apk Windows Android'],
       ['statut.html','Statut des services','live health état application'],
       ['comparateur.html','Comparateur de versions','versions pc android comparaison'],
-      ['guide-statut.html','Corriger le statut GitHub','statut profil guide manuel']
+      ['guide-statut.html','Corriger le statut GitHub','statut profil guide manuel'],
+      ['beast/index.html','The Golden Beast en ligne','application Clash Royale decks intégrée au site']
     ];
     var modal=document.createElement('dialog');
     modal.setAttribute('aria-label','Recherche interne');
@@ -117,7 +118,7 @@
 
   function logCheck(label,state){try{var h=JSON.parse(localStorage.getItem('yt-uptime')||'[]');h.unshift(new Date().toLocaleString('fr-FR')+' — '+label+' : '+state);localStorage.setItem('yt-uptime',JSON.stringify(h.slice(0,12)));var box=document.getElementById('uptimeHistory');if(box){box.textContent='';h.slice(0,12).forEach(function(line){var d=document.createElement('div');d.textContent=line;box.appendChild(d);});}}catch(e){}}
   fetch('https://yousseftuto14.github.io/?x=status').then(function(r){var s=r.ok?'En ligne (HTTP '+r.status+')':'Indisponible (HTTP '+r.status+')';document.getElementById('statusSite').textContent=s;logCheck('Site',s);}).catch(function(){document.getElementById('statusSite').textContent='Vérification impossible depuis ce navigateur.';logCheck('Site','indisponible');});
-  fetch('https://the-black-beast.onrender.com/mobile/?x=status').then(function(r){var s=r.ok?'En ligne (HTTP '+r.status+')':'Indisponible (HTTP '+r.status+')';document.getElementById('statusBeast').textContent=s;logCheck('Golden Beast',s);}).catch(function(){document.getElementById('statusBeast').textContent='Vérification impossible (CORS ou indisponibilité).';logCheck('Golden Beast','indisponible');});
+  fetch('beast/index.html?x=status').then(function(r){var s=r.ok?'Application intégrée au site (HTTP '+r.status+')':'Indisponible (HTTP '+r.status+')';document.getElementById('statusBeast').textContent=s;logCheck('Golden Beast',s);}).catch(function(){document.getElementById('statusBeast').textContent='Vérification impossible depuis ce navigateur.';logCheck('Golden Beast','indisponible');});
   try{var h=JSON.parse(localStorage.getItem('yt-uptime')||'[]');var box=document.getElementById('uptimeHistory');if(box&&h.length){box.textContent='';h.forEach(function(line){var d=document.createElement('div');d.textContent=line;box.appendChild(d);});}}catch(e){}
 })();
 </script></body></html>
