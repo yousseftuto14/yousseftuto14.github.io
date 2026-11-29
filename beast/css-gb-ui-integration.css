@@ -1,0 +1,92 @@
+/* The Golden Beast — intégration des ateliers dans les vues dédiées.
+   Aucun décalage des zones protégées (nom, couronne, en-tête, navigation). */
+body.gb-ui-integrated .gb-dock,
+body.gb-ui-integrated .gb-dock-open,
+body.gb-ui-integrated #gma-launcher,
+body.gb-ui-integrated #gbm-launch,
+body.gb-ui-integrated #gbfin-launch,
+body.gb-ui-integrated #gbwae-launcher,
+body.gb-ui-integrated #gpc-toggle,
+body.gb-ui-integrated .gb-gs-launch,
+body.gb-ui-integrated .gb-member-adv .gma-launcher,
+body.gb-ui-integrated .gb-meta-explorer .gbm-launch,
+body.gb-ui-integrated .gb-war-arena-events .gbwae-launcher,
+body.gb-ui-integrated .gb-profile-clan .gpc-toggle,
+body.gb-ui-integrated .gb-generator-social .gb-gs-launch,
+body.gb-ui-integrated .gb-finishing-advanced.gbfin-launch {
+  display: none !important;
+}
+
+.gb-view-tools {
+  isolation: isolate;
+  margin: 14px 0 2px;
+  padding: 12px 14px 14px;
+  border: 1px solid rgba(229, 184, 73, .55);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(11, 35, 64, .94), rgba(20, 60, 102, .9));
+  box-shadow: 0 8px 22px rgba(5, 20, 40, .28), inset 0 0 0 1px rgba(255, 255, 255, .05);
+  color: #fff6df;
+  max-width: 100%;
+  overflow: hidden;
+}
+.gb-view-tools-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.gb-view-tools-head b {
+  font-family: Cinzel, Georgia, serif;
+  font-size: 13px;
+  letter-spacing: .5px;
+  color: #ffd97a;
+}
+.gb-view-tools-head small {
+  font-size: 10px;
+  color: rgba(255, 246, 223, .78);
+}
+.gb-view-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+.gb-view-tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid rgba(229, 184, 73, .38);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .06);
+  color: #fff6df;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s ease, transform .16s ease;
+}
+.gb-view-tool:hover { background: rgba(229, 184, 73, .18); transform: translateY(-1px); }
+.gb-view-tool:focus-visible { outline: 2px solid #ffd97a; outline-offset: 2px; }
+.gb-view-tool .gb-vt-ico { flex: 0 0 auto; font-size: 17px; line-height: 1; }
+.gb-view-tool .gb-vt-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.gb-dev-integrated {
+  margin: 10px 0 2px;
+  padding: 10px 11px;
+  border: 1px dashed rgba(229, 184, 73, .5);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .18);
+}
+.gb-dev-integrated .section-title { margin-bottom: 8px; }
+.gb-dev-integrated .gb-view-tools-grid { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+
+@media (max-width: 480px) {
+  .gb-view-tools { padding: 10px; }
+  .gb-view-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .gb-view-tool { padding: 8px; font-size: 10px; }
+}
