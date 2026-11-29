@@ -1,0 +1,37 @@
+/* The Golden Beast — garde-fou anti-décalage (règle 140).
+   Isolation des zones validées sans modifier leur géométrie.
+   `isolation: isolate` crée uniquement un contexte d'empilement (MDN) :
+   aucune modification de taille, position, police ou paramètre. */
+
+/* 1. Identité protégée : nom « The Golden Beast » + couronne. */
+.topbar .brand {
+  isolation: isolate;
+}
+
+/* 2. Barre d'en-tête : statut à gauche, actions développeur/audio à droite. */
+.topbar-meta {
+  isolation: isolate;
+}
+
+/* 3. Dock structuré des lanceurs. */
+.gb-dock,
+.gb-dock-open,
+body.gb-dock-ready .gb-dock {
+  isolation: isolate;
+}
+
+/* 4. Navigation basse et repère RS Professionnel. */
+.bottom-nav,
+.rs-pro {
+  isolation: isolate;
+}
+
+/* 5. Flux latéral développeur : contexte propre, géométrie inchangée. */
+#dev-feed {
+  isolation: isolate;
+}
+
+/* Hiérarchie documentée des contextes d'empilement :
+   fond < contenu < barres (topbar/nav) < tiroirs (dock/RS/flux) < modales < outils développeur.
+   Aucune règle `contain` n'est appliquée ici : elle pourrait créer un bloc conteneur
+   et décaler des éléments fixes déjà validés. */
