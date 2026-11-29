@@ -1,0 +1,94 @@
+/* The Golden Beast — règle 145 : barre sobre + Radar de Synergie & Équilibre.
+   Uniquement des couleurs et un panneau statique dans l'écran Decks.
+   Aucune géométrie de la barre supérieure, de la couronne ou de la navigation n'est modifiée. */
+
+/* Retrait du fond bleu disgracieux : seule la couleur change, padding/bordure/radius restent identiques. */
+.meta-right {
+  background: transparent !important;
+  border-color: rgba(229, 184, 73, .38) !important;
+  box-shadow: none !important;
+}
+.meta-right > button {
+  background: rgba(255, 255, 255, .10) !important;
+  border-color: rgba(229, 184, 73, .38) !important;
+  box-shadow: none !important;
+}
+.meta-right > button:hover { background: rgba(255, 255, 255, .18) !important; }
+.meta-right .feed-toggle-button[aria-expanded="true"] {
+  background: linear-gradient(180deg, #ffe6a0, #d7a437) !important;
+  color: #2b1a00 !important;
+}
+
+/* Radar local, encadré et lisible, sans superposition. */
+.gb-deck-radar {
+  margin: 12px 0 4px;
+  padding: 10px 12px 11px;
+  border: 1px solid rgba(229, 184, 73, .55);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(11, 35, 64, .96), rgba(20, 60, 102, .96));
+  color: #ffe6a0;
+  max-width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.gb-deck-radar h3 {
+  margin: 0 0 3px;
+  font-size: 13px;
+  letter-spacing: .3px;
+}
+.gb-radar-note {
+  margin: 0 0 8px;
+  font-size: 10px;
+  opacity: .78;
+}
+.gb-radar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.gb-radar-axis {
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid rgba(229, 184, 73, .28);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .05);
+}
+.gb-radar-axis-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.25;
+}
+.gb-radar-axis-head b { font-weight: 800; }
+.gb-radar-axis-head span { white-space: nowrap; }
+.gb-radar-bar {
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  overflow: hidden;
+}
+.gb-radar-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #d7a437, #ffe6a0);
+  transition: width .2s ease;
+}
+.gb-radar-suggestion {
+  margin-top: 9px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(229, 184, 73, .35);
+  background: rgba(255, 230, 160, .10);
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.gb-radar-suggestion b { color: #ffe6a0; }
+@media (max-width: 720px) {
+  .gb-radar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gb-radar-bar i { transition: none; }
+}
